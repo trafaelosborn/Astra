@@ -1,0 +1,98 @@
+{
+  "run_date": "2026-09-22",
+  "description": "Exploratory chronological reanalysis; not a prospective or untouched research holdout",
+  "data": {
+    "first_date": "2025-02-14",
+    "last_date": "2025-08-12",
+    "observations": 36000,
+    "daily_chart_depth": 200,
+    "market_source": "Author's local historical chart collection",
+    "raw_observations_distributed": false
+  },
+  "config": {
+    "features": {
+      "hilbert_window": 128,
+      "fft_window_size": 128,
+      "fft_window": "hann",
+      "fft_scaling_factor": 1.0,
+      "rolling_window": 3,
+      "hype_cap": 50.0
+    },
+    "model": {
+      "mode": "xgb",
+      "seed": 42,
+      "n_estimators": 200,
+      "max_depth": 5,
+      "learning_rate": 0.05,
+      "subsample": 0.8,
+      "colsample_bytree": 0.5,
+      "ensemble_ratio": 0.5,
+      "lstm_layers": 2,
+      "lstm_units": 64,
+      "lstm_dropout": 0.2,
+      "lstm_learning_rate": 0.001,
+      "lstm_epochs": 20,
+      "lstm_batch_size": 64,
+      "threads": 2
+    }
+  },
+  "training": {
+    "format_version": 1,
+    "feature_columns": [
+      "rank_moving_avg",
+      "peak_rank",
+      "days_on_chart",
+      "streams",
+      "weighted_velocity",
+      "days_since_start",
+      "play_delta_weight",
+      "rank_change_ratio",
+      "stream_delta",
+      "dominant_freq_amplitude",
+      "wave_energy"
+    ],
+    "observed_through": "2025-07-12",
+    "first_observation": "2025-02-14",
+    "last_training_origin": "2025-07-11",
+    "last_training_target": "2025-07-12",
+    "training_rows": 27536,
+    "training_data_sha256": "96ad00976b3676adc5bf0c9746f1dfcd3e8f5d54391fed89b065e47bb228b875",
+    "versions": {
+      "numpy": "2.3.2",
+      "pandas": "2.3.1",
+      "scipy": "1.16.1",
+      "scikit-learn": "1.7.1",
+      "xgboost": "3.0.3"
+    }
+  },
+  "evaluation": {
+    "protocol": "fixed_model_forward_holdout",
+    "days_evaluated": 31,
+    "first_origin": "2025-07-12",
+    "last_origin": "2025-08-11",
+    "top_k_requested": 5,
+    "skipped_origins": [],
+    "model_available_through": "2025-07-12",
+    "evaluation_data_sha256": "338bb8d23054ffeb5f0bce4d91784ccab610b908a41dadd56eaff55f8a7d6050",
+    "metrics": {
+      "model_top1_hit": 0.6451612903225806,
+      "model_rank2_hit": 0.4838709677419355,
+      "model_exact_at_k": 0.4193548387096775,
+      "model_overlap_at_k": 0.7677419354838713,
+      "model_censored_mae_at_k": 1.4709677419354839,
+      "model_spearman_common": 0.9644507328927604,
+      "model_new_entries_at_k": 0.3225806451612903,
+      "model_predicted_exits_at_k": 0.0,
+      "model_effective_k": 5.0,
+      "persist_top1_hit": 0.8387096774193549,
+      "persist_rank2_hit": 0.6774193548387096,
+      "persist_exact_at_k": 0.6064516129032258,
+      "persist_overlap_at_k": 0.8258064516129032,
+      "persist_censored_mae_at_k": 1.058064516129032,
+      "persist_spearman_common": 0.9621825628142433,
+      "persist_new_entries_at_k": 0.3225806451612903,
+      "persist_predicted_exits_at_k": 0.0,
+      "persist_effective_k": 5.0
+    }
+  }
+}

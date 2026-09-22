@@ -1,0 +1,4 @@
+{
+  "features": {"hilbert_window": 16, "fft_window_size": 16},
+  "model": {"mode": "xgb", "n_estimators": 30, "max_depth": 3, "seed": 42}
+}

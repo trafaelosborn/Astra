@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "astra-charts"
+version = "0.1.0"
+readme = "README.md"
+description = "Experimental next-day music-chart forecasting with chronological evaluation"
+requires-python = ">=3.11"
+authors = [{name = "Taylor Osborn"}]
+dependencies = [
+  "numpy>=1.26,<3", "pandas>=2.2,<3", "scipy>=1.12,<2",
+  "scikit-learn>=1.4,<2", "xgboost>=2.0,<4"
+]
+
+[project.optional-dependencies]
+neural = ["tensorflow>=2.16,<3"]
+mongo = ["pymongo>=4.6,<5"]
+reports = ["python-docx>=1.1,<2"]
+gui = ["PyQt5>=5.15,<6"]
+dev = ["ruff>=0.11,<1", "build>=1.2,<2"]
+
+[project.scripts]
+astra = "astra.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
