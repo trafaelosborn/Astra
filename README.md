@@ -38,6 +38,30 @@ choose a different directory for another training run.
 `python -m astra` and `python Astra.py` expose the same commands. Run
 `astra --help` or `astra backtest --help` for options.
 
+## Research: calibrated probabilities and market replay
+
+Astra 0.3 adds a separate research layer for next-day track leadership and
+multi-day artist leadership contracts. It preserves the original model and
+tests the exact logarithmic velocity and phase/Fourier features in predeclared
+ablations against persistence, rank, linear momentum and seasonality. The
+linear and XGBoost families are calibrated on a separate period, selected by
+validation log loss, then evaluated on later test targets.
+
+```sh
+astra ablation --data examples/synthetic_chart.csv --market synthetic-demo --data-kind synthetic --train-through 2025-01-20 --calibration-through 2025-02-01 --validation-through 2025-02-12 --test-through 2025-03-01 --output outputs/ablation-demo
+astra forecast-probabilities --data examples/synthetic_chart.csv --model outputs/ablation-demo/model --output outputs/probability-demo.csv
+python examples/generate_paper_demo.py --output outputs/fake-quotes.csv
+astra paper-trade --forecasts outputs/ablation-demo/test-forecasts.csv --quotes outputs/fake-quotes.csv --output outputs/paper-demo
+```
+
+The demo charts and quote generator are **invented**; their profit/loss metrics
+are arithmetic checks, not demonstrated market returns. Read the
+[research protocol and exploratory results](docs/RESEARCH_PROTOCOL.md) and
+[contract mapping / offline replay requirements](docs/MARKET_REPLAY.md).
+Real charts, timestamped historical market quotes, and reviewed settlement
+rules are required before measuring any actual trading advantage. No order
+execution or account credentials are supported.
+
 ## Benchmark before choosing a model
 
 Astra 0.2 introduces seven predeclared candidates: persistence, two relative-stream
@@ -85,6 +109,8 @@ cannot establish real-world accuracy.
 | `evaluation.py` | Predictions and forward evaluation against persistence |
 | `tuning.py`, `benchmark.py` | Candidate retraining, validation selection and separate test |
 | `reporting.py` | CSV and optional Word output |
+| `probability.py` | Calibrated probabilistic forecasting, fixed signal ablations, test scores |
+| `paper.py`, `kalshi.py` | Offline paper replay, public read-only candle archives |
 | `cli.py`, `gui.py` | Command-line and optional desktop interfaces |
 
 Importing these modules does not connect to a database, train a model, prompt for

@@ -5,11 +5,22 @@ import json
 import sys
 from pathlib import Path
 
+import pandas as pd
+
 from .benchmark import run_benchmark
 from .config import Config
 from .data import import_mongo, read_chart_csv, read_mongo
 from .evaluation import backtest, predict_next_day
+from .kalshi import candle_quote_rows, fetch_candles
 from .models import load_model, save_model, train_model
+from .paper import run_paper_replay
+from .probability import (
+    SCOPES,
+    forecast_probabilities,
+    load_probability,
+    run_ablation,
+    save_probability,
+)
 from .reporting import write_predictions
 from .tuning import tune_configs
 
@@ -60,6 +71,57 @@ def parser():
     benchmark.add_argument("--test-through", required=True, help="Last test target date")
     benchmark.add_argument("--top-k", type=int, default=5)
     benchmark.add_argument("--output", required=True, help="New experiment directory")
+    ablation = commands.add_parser(
+        "ablation", help="Four-period calibrated winner-probability ablation"
+    )
+    ablation.add_argument("--data", required=True)
+    ablation.add_argument("--market", required=True, help="Exact chart market identifier")
+    ablation.add_argument(
+        "--data-kind", choices=["observed", "synthetic", "unverified"], required=True
+    )
+    for cutoff in ("train-through", "calibration-through", "validation-through", "test-through"):
+        ablation.add_argument("--" + cutoff, required=True)
+    ablation.add_argument("--scope", choices=SCOPES, default="track_next_day")
+    ablation.add_argument("--horizons", type=int, nargs="+", default=[1])
+    ablation.add_argument("--credits", help="Explicit track_id,artist_id CSV for artist scope")
+    ablation.add_argument("--hype-cap", type=float, default=50.0)
+    ablation.add_argument(
+        "--families", choices=["linear", "xgb"], nargs="+", default=["linear", "xgb"]
+    )
+    ablation.add_argument("--output", required=True)
+    probability = commands.add_parser(
+        "forecast-probabilities", help="Issue a calibrated forecast from a saved study"
+    )
+    probability.add_argument("--data", required=True)
+    probability.add_argument("--model", required=True)
+    probability.add_argument("--as-of")
+    probability.add_argument("--credits")
+    probability.add_argument("--output", required=True)
+    paper = commands.add_parser(
+        "paper-trade", help="Offline-only replay on verified historical market quotes"
+    )
+    paper.add_argument("--forecasts", required=True)
+    paper.add_argument("--quotes", required=True)
+    paper.add_argument("--initial-cash", type=float, default=100)
+    paper.add_argument("--max-cost", type=float, default=1)
+    paper.add_argument("--max-open-cost", type=float, default=10)
+    paper.add_argument("--min-edge", type=float, default=0.02)
+    paper.add_argument(
+        "--allow-indicative",
+        action="store_true",
+        help="Allow one hypothetical contract on candle-close quotes without depth",
+    )
+    paper.add_argument("--output", required=True)
+    candles = commands.add_parser(
+        "kalshi-candles", help="Fetch public read-only market metadata and candle history"
+    )
+    candles.add_argument("--ticker", required=True)
+    candles.add_argument("--start", required=True)
+    candles.add_argument("--end", required=True)
+    candles.add_argument("--period", type=int, choices=[1, 60, 1440], default=60)
+    candles.add_argument("--live-dataset", action="store_true")
+    candles.add_argument("--series")
+    candles.add_argument("--output", required=True)
     export = commands.add_parser("mongo-export", help="Read MongoDB into a validated local CSV")
     export.add_argument("--database", default="music_database")
     export.add_argument("--collection", default="songs")
@@ -76,6 +138,17 @@ def _write_json(path, value):
     path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 
+def _new_directory(path):
+    output = Path(path)
+    if output.exists() and (not output.is_dir() or any(output.iterdir())):
+        raise FileExistsError("Experiment destination must be new or empty")
+    return output
+
+
+def _read_credits(path):
+    return pd.read_csv(path, dtype=str) if path else None
+
+
 def run(args):
     if args.command == "gui":
         from .gui import main
@@ -86,6 +159,34 @@ def run(args):
         Path(args.output).parent.mkdir(parents=True, exist_ok=True)
         frame.to_csv(args.output, index=False, date_format="%Y-%m-%d")
         print(f"Exported {len(frame)} observations")
+        return 0
+    if args.command == "kalshi-candles":
+        output = _new_directory(args.output)
+        archive = fetch_candles(
+            args.ticker, args.start, args.end, args.period, not args.live_dataset, args.series
+        )
+        _write_json(output / "archive.json", archive)
+        candle_quote_rows(archive).to_csv(output / "candles.csv", index=False)
+        print(
+            f"Saved {len(archive['candlesticks'])} candles; contract mapping and publication times must be reviewed before replay"
+        )
+        return 0
+    if args.command == "paper-trade":
+        output = _new_directory(args.output)
+        forecasts = pd.read_csv(args.forecasts, dtype={"candidate_id": str})
+        quotes = pd.read_csv(args.quotes, dtype={"candidate_id": str, "ticker": str})
+        ledger, report = run_paper_replay(
+            forecasts,
+            quotes,
+            args.initial_cash,
+            args.max_cost,
+            args.max_open_cost,
+            args.min_edge,
+            args.allow_indicative,
+        )
+        _write_json(output / "paper.json", report)
+        ledger.to_csv(output / "ledger.csv", index=False)
+        print(json.dumps(report, indent=2))
         return 0
     frame = read_chart_csv(args.data)
     if args.command == "validate":
@@ -116,6 +217,52 @@ def run(args):
         results.to_csv(output, index=False)
         _write_json(output.with_suffix(".summary.json"), summary)
         print(json.dumps(summary, indent=2))
+    elif args.command == "ablation":
+        output = _new_directory(args.output)
+        best, forecasts, scores, report = run_ablation(
+            frame,
+            args.market,
+            args.train_through,
+            args.calibration_through,
+            args.validation_through,
+            args.test_through,
+            args.scope,
+            tuple(args.horizons),
+            _read_credits(args.credits),
+            args.hype_cap,
+            tuple(args.families),
+            args.data_kind,
+        )
+        save_probability(best, output / "model")
+        forecasts.to_csv(output / "test-forecasts.csv", index=False)
+        scores.to_csv(output / "test-scores.csv", index=False)
+        _write_json(output / "ablation.json", report)
+        print(
+            json.dumps(
+                {
+                    "selected": report["selected"],
+                    "segments": report["segments"],
+                    "test": [
+                        {
+                            "model": c["model"],
+                            "log_loss": c["test"]["log_loss"],
+                            "brier": c["test"]["brier"],
+                        }
+                        for c in report["candidates"]
+                    ],
+                },
+                indent=2,
+            )
+        )
+    elif args.command == "forecast-probabilities":
+        model = load_probability(args.model)
+        forecasts = forecast_probabilities(frame, model, args.as_of, _read_credits(args.credits))
+        output = Path(args.output)
+        if output.exists():
+            raise FileExistsError("Forecast destination already exists")
+        output.parent.mkdir(parents=True, exist_ok=True)
+        forecasts.to_csv(output, index=False)
+        print(f"Saved {len(forecasts)} probabilities")
     elif args.command == "benchmark":
         output = Path(args.output)
         if output.exists() and (not output.is_dir() or any(output.iterdir())):

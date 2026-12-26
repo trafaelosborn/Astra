@@ -32,6 +32,10 @@ jobs:
       - run: python -m astra validate --data examples/synthetic_chart.csv
       - run: python -m astra benchmark --data examples/synthetic_chart.csv --train-through 2025-01-25 --validation-through 2025-02-10 --test-through 2025-03-01 --output outputs/ci-benchmark
       - run: python -m astra predict --data examples/synthetic_chart.csv --model outputs/ci-benchmark/model --output outputs/ci-forecast.csv
+      - run: python -m astra ablation --data examples/synthetic_chart.csv --market synthetic-demo --data-kind synthetic --train-through 2025-01-20 --calibration-through 2025-02-01 --validation-through 2025-02-12 --test-through 2025-03-01 --output outputs/ci-ablation
+      - run: python -m astra forecast-probabilities --data examples/synthetic_chart.csv --model outputs/ci-ablation/model --output outputs/ci-probabilities.csv
+      - run: python examples/generate_paper_demo.py --output outputs/ci-fake-quotes.csv
+      - run: python -m astra paper-trade --forecasts outputs/ci-ablation/test-forecasts.csv --quotes outputs/ci-fake-quotes.csv --output outputs/ci-paper
 
   neural:
     runs-on: ubuntu-latest
