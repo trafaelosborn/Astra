@@ -1,0 +1,254 @@
+[
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272022-03-01T00%3A00%3A00%27+AND+created_date+%3C+%272022-04-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "7d1bbb0ccc9cf631b43d5ac60ff73706e862676f574c349b2bbf92ce394b6182",
+    "rows": 3838,
+    "file": "nyc311-2022-03.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272022-04-01T00%3A00%3A00%27+AND+created_date+%3C+%272022-05-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "7f32aa490c5803ebef6f1fe4ce97a1ff8c041ba131d7fce6ad0874e065c2b3de",
+    "rows": 3751,
+    "file": "nyc311-2022-04.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272022-05-01T00%3A00%3A00%27+AND+created_date+%3C+%272022-06-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "f8d624d34b76cf26d32cdfe8793e9dfec6ca04f42d10cc91e4fca4c767d2ada7",
+    "rows": 3946,
+    "file": "nyc311-2022-05.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272022-06-01T00%3A00%3A00%27+AND+created_date+%3C+%272022-07-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "3ceba8138fd28c9beb9b31c73a4c4ac1072cc9181cc7146e3d3bbaf169809793",
+    "rows": 3896,
+    "file": "nyc311-2022-06.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272022-07-01T00%3A00%3A00%27+AND+created_date+%3C+%272022-08-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "d26a23572dec6741b58110cb38c4ae24d2af227ecbf04ed1d57d432eadffd68a",
+    "rows": 4033,
+    "file": "nyc311-2022-07.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272022-08-01T00%3A00%3A00%27+AND+created_date+%3C+%272022-09-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "a9736104919773b0611a9f74cb405aa1a8db2aa9dbca8b9fca13f2e3c1c7496c",
+    "rows": 4047,
+    "file": "nyc311-2022-08.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272022-09-01T00%3A00%3A00%27+AND+created_date+%3C+%272022-10-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "20acf22e0fa1b7f3edd2451e8ccb7ab4490559870b41f9e523e3fee3df6c2f70",
+    "rows": 3859,
+    "file": "nyc311-2022-09.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272022-10-01T00%3A00%3A00%27+AND+created_date+%3C+%272022-11-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "218f4e7206c07f9df88a8fb3c91d15871a0a2997923ed42943af3dc98df49fa0",
+    "rows": 3893,
+    "file": "nyc311-2022-10.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272022-11-01T00%3A00%3A00%27+AND+created_date+%3C+%272022-12-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "2b5a0490fc4138f8ee9d1526d7502463a2204bed71db0af486fcd8649533d28b",
+    "rows": 3718,
+    "file": "nyc311-2022-11.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272022-12-01T00%3A00%3A00%27+AND+created_date+%3C+%272023-01-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "ea64d2c8285bdee0b5f2bc429954218f367a8185beac9627e7962649e20d3d8e",
+    "rows": 3754,
+    "file": "nyc311-2022-12.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272023-01-01T00%3A00%3A00%27+AND+created_date+%3C+%272023-02-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "3ace26c2dcd7a4018f821fef0c6541a41a070c7c734681be4e9ea0b232293505",
+    "rows": 3783,
+    "file": "nyc311-2023-01.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272023-02-01T00%3A00%3A00%27+AND+created_date+%3C+%272023-03-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "70f52ddf955d7860afdda7c3386da62e81927a1b40b9133fb0fcdcbf45cb13de",
+    "rows": 3434,
+    "file": "nyc311-2023-02.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272023-03-01T00%3A00%3A00%27+AND+created_date+%3C+%272023-04-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "f50361de84a11447f259f865c87a5d74445303dd18a2199e3300edd1277b4b8d",
+    "rows": 3848,
+    "file": "nyc311-2023-03.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272023-04-01T00%3A00%3A00%27+AND+created_date+%3C+%272023-05-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "27b820bf8c500cf8a07960f19c96e426e883da85f24f34a8972be498599d475b",
+    "rows": 3813,
+    "file": "nyc311-2023-04.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272023-05-01T00%3A00%3A00%27+AND+created_date+%3C+%272023-06-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "9cf0057ca8244d0fe2875a1d991d242e379d7fa0364dc4ec2b49d87d29ce503e",
+    "rows": 4031,
+    "file": "nyc311-2023-05.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272023-06-01T00%3A00%3A00%27+AND+created_date+%3C+%272023-07-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "cb74b0b584d8071a9d63055b8bc15616ad7a12794ddecd820d1c069ae580812d",
+    "rows": 3874,
+    "file": "nyc311-2023-06.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272023-07-01T00%3A00%3A00%27+AND+created_date+%3C+%272023-08-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "318658877e9da049b4f1e6c89068fb4d430c9826dafaf515b3293772d6bd5ec2",
+    "rows": 4059,
+    "file": "nyc311-2023-07.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272023-08-01T00%3A00%3A00%27+AND+created_date+%3C+%272023-09-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "5e8741dfac92b0e957d5b46848b6d2c789db38f40c3badb91878d9429a71d41b",
+    "rows": 4070,
+    "file": "nyc311-2023-08.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272023-09-01T00%3A00%3A00%27+AND+created_date+%3C+%272023-10-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "b9ef4bbc4effabd54e5e85195c4fbe1dc5fe8033ddf6f17850156d86dafa6499",
+    "rows": 3944,
+    "file": "nyc311-2023-09.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272023-10-01T00%3A00%3A00%27+AND+created_date+%3C+%272023-11-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "42c3289a93fa8fb91964e0ea494ab84160e14a313e64c47f2190e60905e97490",
+    "rows": 4048,
+    "file": "nyc311-2023-10.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272023-11-01T00%3A00%3A00%27+AND+created_date+%3C+%272023-12-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "7585190a5202576be8cf83957eea81ebde02152cc4beb5a9311414772a0999fd",
+    "rows": 3659,
+    "file": "nyc311-2023-11.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272023-12-01T00%3A00%3A00%27+AND+created_date+%3C+%272024-01-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "571630d5b322222b908bda7171d06b58bc85b7d5065426c39db4e43d983a3dd7",
+    "rows": 3768,
+    "file": "nyc311-2023-12.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272024-01-01T00%3A00%3A00%27+AND+created_date+%3C+%272024-02-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "fb48b3de4a91b86d42dfd34e310f7903d80935a42d13efe77df2cf9c5d531f87",
+    "rows": 3839,
+    "file": "nyc311-2024-01.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272024-02-01T00%3A00%3A00%27+AND+created_date+%3C+%272024-03-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "741a8668ed654dcb4b187142ab3bf993401064ace8f6fe663369baabba87131a",
+    "rows": 3585,
+    "file": "nyc311-2024-02.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272024-03-01T00%3A00%3A00%27+AND+created_date+%3C+%272024-04-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "cc37cb723e6c2bee95b057cbd5d130a0a3702a5469d76d4601ceb76b97304827",
+    "rows": 3880,
+    "file": "nyc311-2024-03.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272024-04-01T00%3A00%3A00%27+AND+created_date+%3C+%272024-05-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "ccefa20c7d9f6ec637e1e8ddf49d9f55a84f4767224726ae8386da6014bd680e",
+    "rows": 3753,
+    "file": "nyc311-2024-04.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272024-05-01T00%3A00%3A00%27+AND+created_date+%3C+%272024-06-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "2d6957c0e2367a65e8bc2202cf435a7aa6c210357d3ab06b5c0fed01fc475b89",
+    "rows": 3981,
+    "file": "nyc311-2024-05.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272024-06-01T00%3A00%3A00%27+AND+created_date+%3C+%272024-07-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "4008e7324618132b821ea67fbe403f6c4b98e09d97473afa138fb07408213265",
+    "rows": 3904,
+    "file": "nyc311-2024-06.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272024-07-01T00%3A00%3A00%27+AND+created_date+%3C+%272024-08-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "928d38286e6f15828cd0f9d8173f24381db4a7b0efa33c77996983a6f80c78f8",
+    "rows": 4091,
+    "file": "nyc311-2024-07.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272024-08-01T00%3A00%3A00%27+AND+created_date+%3C+%272024-09-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "6a0d2f0fbd12ef8b3d273c609135d3997406234f3acd46308324371ceb29e894",
+    "rows": 4078,
+    "file": "nyc311-2024-08.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272024-09-01T00%3A00%3A00%27+AND+created_date+%3C+%272024-10-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "7f558acd723618b64a3b5349454dba1a0aa2f979b0e0ce1852cf9d19659df0ba",
+    "rows": 3893,
+    "file": "nyc311-2024-09.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272024-10-01T00%3A00%3A00%27+AND+created_date+%3C+%272024-11-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "95413aa136ee1b2cd762beb6316080ef18c125068df2ca78905cc27f0db946ed",
+    "rows": 3976,
+    "file": "nyc311-2024-10.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272024-11-01T00%3A00%3A00%27+AND+created_date+%3C+%272024-12-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "473824b8afbfd7116760337d10afd170b049bf662d0eb64b4aac3b5f2b712308",
+    "rows": 3722,
+    "file": "nyc311-2024-11.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272024-12-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-01-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "0e1dfb98202118dc37a96156fad2428799a1345093c63cee28ed1b64d543788e",
+    "rows": 3827,
+    "file": "nyc311-2024-12.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272025-01-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-02-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "fa46c54e270157a72d0559eba32e813be96b9eeb2e81410b1cb623c8de0a8218",
+    "rows": 3795,
+    "file": "nyc311-2025-01.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272025-02-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-03-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "64a13ec272ce8aab7a5c29d335944a76dd0fa9cc769a0d4e15737a370b3a3bef",
+    "rows": 3446,
+    "file": "nyc311-2025-02.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272025-03-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-04-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "c987c457900c0e191912ef6e7524857395e1e0e14ff0f54b086f16f6bafd0921",
+    "rows": 3931,
+    "file": "nyc311-2025-03.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272025-04-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-05-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "d299417ce9f93bad345bb2936bcbff50541ad911bf7709315f4f735c212fc824",
+    "rows": 3809,
+    "file": "nyc311-2025-04.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272025-05-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-06-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "26bfd11795d2206ac30054e44ab5d2437becd22620ab95b3e98848bda352f12f",
+    "rows": 4017,
+    "file": "nyc311-2025-05.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272025-06-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-07-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "fe771216f0315e489de5e9561778d82e7325e0a8be8c0f29f6a78d94ab1b8251",
+    "rows": 3943,
+    "file": "nyc311-2025-06.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272025-07-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-08-01T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "2aab58105056c2cf89b20ea6da3e1d87b3712fd4db9cd460350db405b7ebbed4",
+    "rows": 4101,
+    "file": "nyc311-2025-07.csv"
+  },
+  {
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=date_trunc_ymd%28created_date%29+as+day%2C+complaint_type%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272025-08-01T00%3A00%3A00%27+AND+created_date+%3C+%272025-08-13T00%3A00%3A00%27+AND+complaint_type+IS+NOT+NULL&%24group=day%2C+complaint_type&%24order=day%2C+complaint_type&%24limit=50000",
+    "sha256": "f59c8a29cb821c3fad44e80b5a78fc4d1b9c8741f5708d2e9c78bd165a2e596e",
+    "rows": 1585,
+    "file": "nyc311-2025-08.csv"
+  }
+]
