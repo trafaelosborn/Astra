@@ -1,5 +1,9 @@
 # Findings from the refactored Astra pipeline
 
+> Historical September 2026 results for the original forecasting pipeline.
+> See the separate [0.2 synthetic benchmark](BENCHMARK.md) for the newer
+> validation-selection workflow; it is not a real-data reanalysis.
+
 ## Current result
 
 The full ensemble produced **mixed results** on the selected chronological

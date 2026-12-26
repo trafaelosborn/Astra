@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 
+from .benchmark import run_benchmark
 from .config import Config
 from .data import import_mongo, read_chart_csv, read_mongo
 from .evaluation import backtest, predict_next_day
@@ -50,6 +51,15 @@ def parser():
         if name == "mongo-import":
             command.add_argument("--database", default="music_database")
             command.add_argument("--collection", default="chart_observations")
+    benchmark = commands.add_parser(
+        "benchmark", help="Select on validation and test on later dates"
+    )
+    benchmark.add_argument("--data", required=True)
+    benchmark.add_argument("--train-through", required=True)
+    benchmark.add_argument("--validation-through", required=True)
+    benchmark.add_argument("--test-through", required=True, help="Last test target date")
+    benchmark.add_argument("--top-k", type=int, default=5)
+    benchmark.add_argument("--output", required=True, help="New experiment directory")
     export = commands.add_parser("mongo-export", help="Read MongoDB into a validated local CSV")
     export.add_argument("--database", default="music_database")
     export.add_argument("--collection", default="songs")
@@ -106,6 +116,17 @@ def run(args):
         results.to_csv(output, index=False)
         _write_json(output.with_suffix(".summary.json"), summary)
         print(json.dumps(summary, indent=2))
+    elif args.command == "benchmark":
+        output = Path(args.output)
+        if output.exists() and (not output.is_dir() or any(output.iterdir())):
+            raise FileExistsError("Benchmark destination must be new or empty")
+        best, results, report = run_benchmark(
+            frame, args.train_through, args.validation_through, args.test_through, args.top_k
+        )
+        save_model(best, output / "model")
+        results.to_csv(output / "test.csv", index=False)
+        _write_json(output / "benchmark.json", report)
+        print(json.dumps(report, indent=2))
     elif args.command == "tune":
         best, history = tune_configs(
             frame,

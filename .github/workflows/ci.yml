@@ -30,6 +30,8 @@ jobs:
       - run: python -m unittest discover -v
       - run: python -m build
       - run: python -m astra validate --data examples/synthetic_chart.csv
+      - run: python -m astra benchmark --data examples/synthetic_chart.csv --train-through 2025-01-25 --validation-through 2025-02-10 --test-through 2025-03-01 --output outputs/ci-benchmark
+      - run: python -m astra predict --data examples/synthetic_chart.csv --model outputs/ci-benchmark/model --output outputs/ci-forecast.csv
 
   neural:
     runs-on: ubuntu-latest

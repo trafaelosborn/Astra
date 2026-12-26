@@ -12,14 +12,20 @@ from xgboost import XGBRegressor
 
 from .config import Config
 from .data import chart_fingerprint, normalize_chart
-from .features import FEATURE_COLUMNS, build_features, next_day_targets
+from .features import (
+    FEATURE_COLUMNS,
+    build_features,
+    censored_next_day_targets,
+    feature_columns,
+    next_day_targets,
+)
 
 
 @dataclass
 class ModelBundle:
     config: Config
-    x_scaler: MinMaxScaler
-    y_scaler: MinMaxScaler
+    x_scaler: MinMaxScaler | None
+    y_scaler: MinMaxScaler | None
     xgb: object
     neural: object
     metadata: dict
@@ -33,7 +39,21 @@ class ModelBundle:
         )
 
     def predict_delta(self, features):
-        matrix = features[FEATURE_COLUMNS].to_numpy(dtype=float)
+        mode = self.config.model.mode
+        weight = self.config.model.prediction_weight
+        if mode == "persistence":
+            return np.zeros(len(features))
+        if mode == "momentum":
+            # Forecast relative stream share using trailing per-day log-share change.
+            scores = features["log_share"] + weight * features["share_delta_3"]
+            ordered = features.assign(_score=scores, _index=np.arange(len(features))).sort_values(
+                ["date", "_score", "rank"], ascending=[True, False, True]
+            )
+            forecast = ordered.groupby("date").cumcount() + 1
+            delta = np.empty(len(features), dtype=float)
+            delta[ordered["_index"].to_numpy()] = forecast.to_numpy() - ordered["rank"].to_numpy()
+            return delta
+        matrix = features[feature_columns(self.config.features)].to_numpy(dtype=float)
         if not np.isfinite(matrix).all():
             raise ValueError("Prediction features must be finite")
         scaled = self.x_scaler.transform(matrix)
@@ -46,7 +66,7 @@ class ModelBundle:
             )
             ratio = self.config.model.ensemble_ratio
             prediction = ratio * prediction + (1 - ratio) * neural_prediction
-        return self.y_scaler.inverse_transform(prediction[:, None]).reshape(-1)
+        return weight * self.y_scaler.inverse_transform(prediction[:, None]).reshape(-1)
 
 
 def _train_lstm(x_train, y_train, config):
@@ -82,39 +102,56 @@ def train_model(frame, train_through, config=None):
         raise ValueError("Training cutoff must be within the observed date range")
     prefix = raw[raw["date"] <= cutoff].copy()
     features = build_features(prefix, config.features)
-    train = next_day_targets(features)
-    if len(train) < 2:
-        raise ValueError("Training needs at least two consecutive-day labeled observations")
-    # Restrict the raw history FIRST: neither labels nor transforms can see the holdout.
-    assert train["target_date"].max() <= cutoff
-    x_scaler, y_scaler = MinMaxScaler(), MinMaxScaler()
-    x_train = x_scaler.fit_transform(train[FEATURE_COLUMNS].to_numpy(dtype=float))
-    y_train = y_scaler.fit_transform(train[["delta_rank"]].to_numpy(dtype=float))
+    columns = feature_columns(config.features)
     params = config.model
-    model = XGBRegressor(
-        n_estimators=params.n_estimators,
-        max_depth=params.max_depth,
-        learning_rate=params.learning_rate,
-        subsample=params.subsample,
-        colsample_bytree=params.colsample_bytree,
-        random_state=params.seed,
-        tree_method="hist",
-        n_jobs=params.threads,
-        objective="reg:squarederror",
+    learned = params.mode in {"xgb", "ensemble"}
+    train = (
+        (
+            censored_next_day_targets(features)
+            if params.target == "censored"
+            else next_day_targets(features)
+        )
+        if learned
+        else None
     )
-    model.fit(x_train, y_train.ravel())
-    neural = _train_lstm(x_train, y_train, params) if params.mode == "ensemble" else None
+    x_scaler = y_scaler = model = neural = None
+    if learned:
+        if len(train) < 2:
+            raise ValueError("Training needs at least two consecutive-day labeled observations")
+        # Restrict raw history FIRST: neither labels nor transforms see the holdout.
+        assert train["target_date"].max() <= cutoff
+        x_scaler, y_scaler = MinMaxScaler(), MinMaxScaler()
+        x_train = x_scaler.fit_transform(train[columns].to_numpy(dtype=float))
+        y_train = y_scaler.fit_transform(train[["delta_rank"]].to_numpy(dtype=float))
+        model = XGBRegressor(
+            n_estimators=params.n_estimators,
+            max_depth=params.max_depth,
+            learning_rate=params.learning_rate,
+            subsample=params.subsample,
+            colsample_bytree=params.colsample_bytree,
+            random_state=params.seed,
+            tree_method="hist",
+            n_jobs=params.threads,
+            objective="reg:squarederror",
+        )
+        model.fit(x_train, y_train.ravel())
+        neural = _train_lstm(x_train, y_train, params) if params.mode == "ensemble" else None
     packages = ["numpy", "pandas", "scipy", "scikit-learn", "xgboost"]
     if neural is not None:
         packages.append("tensorflow")
     metadata = {
-        "format_version": 1,
-        "feature_columns": FEATURE_COLUMNS,
+        "format_version": 2,
+        "feature_columns": columns,
         "observed_through": cutoff.strftime("%Y-%m-%d"),
         "first_observation": prefix["date"].min().strftime("%Y-%m-%d"),
-        "last_training_origin": train["date"].max().strftime("%Y-%m-%d"),
-        "last_training_target": train["target_date"].max().strftime("%Y-%m-%d"),
-        "training_rows": len(train),
+        "last_training_origin": train["date"].max().strftime("%Y-%m-%d") if learned else None,
+        "last_training_target": train["target_date"].max().strftime("%Y-%m-%d")
+        if learned
+        else None,
+        "training_rows": len(train) if learned else 0,
+        "training_departures": int(train["departed"].sum())
+        if learned and params.target == "censored"
+        else 0,
         "training_data_sha256": chart_fingerprint(prefix),
         "versions": {package: version(package) for package in packages},
     }
@@ -149,14 +186,15 @@ def save_model(bundle, path):
     if path.exists() and any(path.iterdir()):
         raise FileExistsError("Model destination is not empty; choose a new directory")
     path.mkdir(parents=True, exist_ok=True)
-    bundle.xgb.save_model(path / "xgboost.json")
+    if bundle.xgb is not None:
+        bundle.xgb.save_model(path / "xgboost.json")
     if bundle.neural is not None:
         bundle.neural.save(path / "lstm.keras")
     manifest = {
         "config": bundle.config.to_dict(),
         "metadata": bundle.metadata,
-        "x_scaler": _scaler_state(bundle.x_scaler),
-        "y_scaler": _scaler_state(bundle.y_scaler),
+        "x_scaler": _scaler_state(bundle.x_scaler) if bundle.x_scaler is not None else None,
+        "y_scaler": _scaler_state(bundle.y_scaler) if bundle.y_scaler is not None else None,
     }
     (path / "manifest.json").write_text(
         json.dumps(manifest, indent=2, allow_nan=False) + "\n", encoding="utf-8"
@@ -167,11 +205,29 @@ def load_model(path):
     path = Path(path)
     manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
     metadata = manifest["metadata"]
-    if metadata["format_version"] != 1 or metadata["feature_columns"] != FEATURE_COLUMNS:
-        raise ValueError("Incompatible model artifact; retrain with this version of Astra")
     config = Config.from_dict(manifest["config"])
-    model = XGBRegressor()
-    model.load_model(path / "xgboost.json")
+    columns = feature_columns(config.features)
+    fmt = metadata["format_version"]
+    if (
+        fmt not in {1, 2}
+        or metadata["feature_columns"] != columns
+        or (
+            fmt == 1
+            and (
+                columns != FEATURE_COLUMNS
+                or config.model.mode not in {"xgb", "ensemble"}
+                or config.model.target != "legacy"
+                or config.model.assignment != "hungarian"
+                or config.model.prediction_weight != 1
+            )
+        )
+    ):
+        raise ValueError("Incompatible model artifact; retrain with this version of Astra")
+    learned = config.model.mode in {"xgb", "ensemble"}
+    model = None
+    if learned:
+        model = XGBRegressor()
+        model.load_model(path / "xgboost.json")
     neural = None
     if config.model.mode == "ensemble":
         import tensorflow as tf
@@ -179,8 +235,8 @@ def load_model(path):
         neural = tf.keras.models.load_model(path / "lstm.keras", safe_mode=True, compile=False)
     return ModelBundle(
         config,
-        _restore_scaler(manifest["x_scaler"], len(FEATURE_COLUMNS)),
-        _restore_scaler(manifest["y_scaler"], 1),
+        _restore_scaler(manifest["x_scaler"], len(columns)) if learned else None,
+        _restore_scaler(manifest["y_scaler"], 1) if learned else None,
         model,
         neural,
         metadata,
