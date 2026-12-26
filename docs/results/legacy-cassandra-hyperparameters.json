@@ -1,0 +1,61 @@
+{
+  "xgb": {
+    "model_params_learning_rate": 0.05,
+    "model_params_n_estimators": 500,
+    "model_params_max_depth": 5,
+    "model_params_subsample": 0.8,
+    "model_params_colsample_bytree": 0.5,
+    "model_params_reg_alpha": 0,
+    "model_params_reg_lambda": 1
+  },
+  "lstm": {
+    "model_params_learning_rate": 0.001,
+    "model_params_batch_size": 64,
+    "model_params_epochs": 50,
+    "model_params_num_layers": 2,
+    "model_params_units_per_layer": 64,
+    "model_params_dropout_rate": 0.2
+  },
+  "feature": {
+    "weights_rank_moving_avg_weight": 0.7106937569109686,
+    "weights_peak_rank_weight": 0.1845341006172367,
+    "weights_days_on_chart_weight": 0.0211606716667224,
+    "weights_streams_weight": 0.1888575436147876,
+    "weights_weighted_velocity_weight": 0.3093874009960056,
+    "weights_play_delta_weight_exponent": 0.8663699056952124,
+    "weights_rank_change_ratio_weight": 0.0929609598493599,
+    "weights_days_since_start_weight": 0.0289577618228527,
+    "weights_dominant_freq_amplitude_weight": 0.136667310785523,
+    "weights_wave_energy_weight": 0.249657386996576
+  },
+  "momentum": {
+    "decay": 0.85
+  },
+  "age": {
+    "penalty_1yr": 0.6,
+    "penalty_2yr": 0.4
+  },
+  "hype": {
+    "cap": 50
+  },
+  "raw": {
+    "jump_threshold": 22
+  },
+  "ensemble": {
+    "ensemble_ratio": 0.3902957800930306
+  },
+  "tuning": {
+    "lookback_window_days": 7,
+    "update_frequency": 1,
+    "tuning_learning_rate": 0.01
+  },
+  "collapse": {
+    "params_collapse_temperature": 1,
+    "params_collapse_confidence_scale": 1,
+    "top_k": 6
+  },
+  "fft": {
+    "params_fft_scaling_factor": 1
+  },
+  "error": 0.0723589979571957
+}

@@ -64,6 +64,9 @@ runs may differ; the smoke tests do not assert identical trained weights.
 Install the neural and MongoDB extras to use this exact workflow. These commands
 require the author's underlying local chart collection, which is not included.
 The public synthetic example provides an independently runnable software check.
+Saved demo outputs include the [forecast](results/synthetic-demo-forecast.csv),
+[daily backtest metrics](results/synthetic-demo-backtest.csv), and
+[backtest summary](results/synthetic-demo-backtest.summary.json).
 
 ~~~sh
 astra mongo-export --since 2025-02-14 --until 2025-08-12 --output data/local-charts.csv

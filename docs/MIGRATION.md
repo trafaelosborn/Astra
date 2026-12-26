@@ -25,10 +25,15 @@ workflow; it is **not numerically equivalent** to the historical script.
 | Pickle artifacts and fixed local filenames | New-directory artifacts using native model formats plus JSON metadata |
 | Animated GUI and speech startup | Optional responsive Qt command runner |
 
-Retrain with the new pipeline. Old model weights were fitted against different
-features and preprocessing, and the old `backtest_100d.csv` cannot be compared
-directly with this release's changed evaluation protocol. It has not been copied
-into this repository as evidence for the refactored model.
+Retrain with the new pipeline. The prototype weights were fitted against
+different features and preprocessing. The [archived Cassandra backtest](results/legacy-cassandra-backtest.csv)
+contains daily aggregate metrics from May 2 through August 10, 2025, under the
+prototype protocol. Use the runs in [Findings](FINDINGS.md) to compare the
+refactored models.
+
+The [archived Cassandra hyperparameters](results/legacy-cassandra-hyperparameters.json)
+preserve the numeric settings in the legacy `music_database.hyperparameters`
+document. The refactored pipeline uses the configuration format in `examples/`.
 
 MongoDB exports are read-only. Imports target the new flat observation schema,
 not the original song/history records. No database migration is required for

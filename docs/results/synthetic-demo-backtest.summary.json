@@ -1,0 +1,30 @@
+{
+  "protocol": "fixed_model_forward_holdout",
+  "days_evaluated": 29,
+  "first_origin": "2025-01-31",
+  "last_origin": "2025-02-28",
+  "top_k_requested": 5,
+  "skipped_origins": [],
+  "model_available_through": "2025-01-31",
+  "evaluation_data_sha256": "3f610411d97a7babbb502b08e8a5af28c1c7d712b20c2b65a34c048c6e6d4e79",
+  "metrics": {
+    "model_top1_hit": 0.4482758620689655,
+    "model_rank2_hit": 0.27586206896551724,
+    "model_exact_at_k": 0.4,
+    "model_overlap_at_k": 0.9448275862068966,
+    "model_censored_mae_at_k": 0.7931034482758622,
+    "model_spearman_common": 0.9479141548107064,
+    "model_new_entries_at_k": 0.0,
+    "model_predicted_exits_at_k": 0.0,
+    "model_effective_k": 5.0,
+    "persist_top1_hit": 0.4482758620689655,
+    "persist_rank2_hit": 0.27586206896551724,
+    "persist_exact_at_k": 0.3931034482758621,
+    "persist_overlap_at_k": 0.9379310344827586,
+    "persist_censored_mae_at_k": 0.806896551724138,
+    "persist_spearman_common": 0.9469496021220158,
+    "persist_new_entries_at_k": 0.0,
+    "persist_predicted_exits_at_k": 0.0,
+    "persist_effective_k": 5.0
+  }
+}

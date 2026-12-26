@@ -1,0 +1,6 @@
+forecast_date,rank,track_id,track_name,artist_names,current_rank,predicted_delta,raw_predicted_rank
+2025-03-02,1,synthetic-04,Synthetic track 04,Demo artist 04,1,0.27399444580078125,1.2739944458007812
+2025-03-02,2,synthetic-10,Synthetic track 10,Demo artist 10,2,0.08434116840362549,2.0843411684036255
+2025-03-02,3,synthetic-05,Synthetic track 05,Demo artist 05,3,0.23722529411315918,3.237225294113159
+2025-03-02,4,synthetic-03,Synthetic track 03,Demo artist 03,4,-0.23251676559448242,3.7674832344055176
+2025-03-02,5,synthetic-12,Synthetic track 12,Demo artist 12,5,0.3891388177871704,5.38913881778717
