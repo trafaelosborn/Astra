@@ -1,3 +1,5 @@
+> **Superseded market result (2026-12-26):** The author's newly uploaded original Spotify archive identified discordant historical forum copies in 11 earlier replay origins, affecting 128 of the 137 matched contracts overlapping that archive. The previous market-probability comparison below is not reliable evidence of an edge. See [original-data audit and corrected replay](ORIGINAL_DATA_AUDIT.md). The old report is preserved for transparency.
+
 > This is a preliminary research report. The data inventory below describes the separately saved private research ZIP, not files committed in this repository. Raw source tables and market records are not redistributed in Git.
 
 # Astra real-data archive and exploratory study
