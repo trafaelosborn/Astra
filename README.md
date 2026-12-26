@@ -12,6 +12,9 @@ project into independently testable components. It includes chronological
 evaluation, a runnable synthetic example, and explicit limitations. **The project
 does not claim an established predictive advantage.** See [findings](docs/FINDINGS.md).
 
+The [dataset archive](datasets/) includes the published evaluation input, the
+MongoDB collection exports, and earlier Cassandra chart files.
+
 ## Run the example
 
 Python 3.11–3.13 is the supported test range. No database or GPU is needed for
@@ -121,9 +124,10 @@ Export reads the original song/history schema or the new flat schema. Import
 uses idempotent per-track/per-date upserts into a **separate flat collection**;
 the original `songs` collection is protected from this import command. The
 default URI is local; set `ASTRA_MONGO_URI` in the environment for another server.
-Never commit a URI containing credentials. Raw data and artifacts are gitignored.
-The mongo-export command accepts --since and --until dates to select an explicit
-interval before chart validation, for example when older history is incomplete.
+Keep credentials in the environment. Git ignores working exports under `data/`
+and generated model artifacts. The mongo-export command accepts `--since` and
+`--until` to select an interval before chart validation, for example when older
+history is incomplete.
 
 ### Reports and desktop interface
 

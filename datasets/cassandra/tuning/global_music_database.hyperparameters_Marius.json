@@ -1,0 +1,51 @@
+[{
+  "_id": {
+    "$oid": "67aa9244582ac23c1aef12e7"
+  },
+  "xgb_model_params": {
+    "learning_rate": 0.05,
+    "n_estimators": 500,
+    "max_depth": 5,
+    "subsample": 0.8,
+    "colsample_bytree": 0.5,
+    "reg_alpha": 0,
+    "reg_lambda": 1
+  },
+  "lstm_model_params": {
+    "learning_rate": 0.001,
+    "batch_size": 64,
+    "epochs": 50,
+    "num_layers": 2,
+    "units_per_layer": 64,
+    "dropout_rate": 0.2
+  },
+  "feature_weights": {
+    "rank_moving_avg_weight": 0.6624535070891837,
+    "peak_rank_weight": 0.17625612849768152,
+    "days_on_chart_weight": 0.09357893819969743,
+    "streams_weight": 0.14648168590574545,
+    "weighted_velocity_weight": 0.37070429934790505,
+    "play_delta_weight_exponent": 0.8587837582659217,
+    "rank_change_ratio_weight": 0.23425698124541938,
+    "days_since_start_weight": 0.0990539876682972
+  },
+  "momentum_decay": 0.85,
+  "age_penalty_1yr": 0.6,
+  "age_penalty_2yr": 0.4,
+  "hype_cap": 50,
+  "raw_jump_threshold": 29,
+  "ensemble": {
+    "ensemble_ratio": 0.13987203077072274,
+    "ensemble_method": "weighted_average"
+  },
+  "tuning": {
+    "lookback_window_days": 7,
+    "update_frequency": 1,
+    "tuning_learning_rate": 0.01,
+    "error_metric": "MSE",
+    "stopping_criteria": {
+      "max_iterations": 1000,
+      "min_improvement": 0.001
+    }
+  }
+}]

@@ -91,5 +91,5 @@ The existing prototype's pickle artifacts are not imported.
 
 Fixed seeds aid reproducibility but do not guarantee bit-identical results across
 hardware or framework versions. The public synthetic dataset can reproduce the
-workflow. Repeating a private-data run also requires the same underlying chart
-snapshot; publishing a hash does not make that dataset independently accessible.
+workflow. The [dataset archive](../datasets/) provides the published evaluation
+snapshot, and the run metadata records its fingerprint.

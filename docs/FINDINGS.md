@@ -61,25 +61,23 @@ runs may differ; the smoke tests do not assert identical trained weights.
 
 ## Repeat the calculation
 
-Install the neural and MongoDB extras to use this exact workflow. These commands
-require the author's underlying local chart collection, which is not included.
-The public synthetic example provides an independently runnable software check.
+The [archived chart snapshot](../datasets/astra/charts-2025-02-14-to-2025-08-12.csv)
+is the original 36,000-row evaluation input. Install the neural extra for the
+ensemble run. The public synthetic example provides a smaller software check.
 Saved demo outputs include the [forecast](results/synthetic-demo-forecast.csv),
 [daily backtest metrics](results/synthetic-demo-backtest.csv), and
 [backtest summary](results/synthetic-demo-backtest.summary.json).
 
 ~~~sh
-astra mongo-export --since 2025-02-14 --until 2025-08-12 --output data/local-charts.csv
-astra train --data data/local-charts.csv --train-through 2025-07-12 --output artifacts/real-xgb-2025-07-12
-astra backtest --data data/local-charts.csv --model artifacts/real-xgb-2025-07-12 --start 2025-07-12 --end 2025-08-11 --output outputs/real-xgb-backtest.csv
+astra train --data datasets/astra/charts-2025-02-14-to-2025-08-12.csv --train-through 2025-07-12 --output artifacts/real-xgb-2025-07-12
+astra backtest --data datasets/astra/charts-2025-02-14-to-2025-08-12.csv --model artifacts/real-xgb-2025-07-12 --start 2025-07-12 --end 2025-08-11 --output outputs/real-xgb-backtest.csv
 
-astra train --data data/local-charts.csv --train-through 2025-07-12 --config examples/research-ensemble.json --output artifacts/real-ensemble-2025-07-12
-astra backtest --data data/local-charts.csv --model artifacts/real-ensemble-2025-07-12 --start 2025-07-12 --end 2025-08-11 --output outputs/real-ensemble-backtest.csv
+astra train --data datasets/astra/charts-2025-02-14-to-2025-08-12.csv --train-through 2025-07-12 --config examples/research-ensemble.json --output artifacts/real-ensemble-2025-07-12
+astra backtest --data datasets/astra/charts-2025-02-14-to-2025-08-12.csv --model artifacts/real-ensemble-2025-07-12 --start 2025-07-12 --end 2025-08-11 --output outputs/real-ensemble-backtest.csv
 ~~~
 
-Raw chart data and fitted model weights remain local. A dataset fingerprint
-supports consistency checking but does not provide independent access to that
-dataset. Exact empirical replication requires the same input snapshot.
+The run metadata records the snapshot fingerprint and package versions for
+checking a replication.
 
 ## What was tested
 
