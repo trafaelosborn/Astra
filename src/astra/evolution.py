@@ -95,8 +95,8 @@ def add_transforms(rows):
     return rows
 
 
-def candidate_features(raw, history_days=30):
-    """Only last known observations, expanded until next observation or age limit."""
+def candidate_features(raw, history_days=30, *, forward=False):
+    """Build historical examples, or just the last origin with no outcome for forward use."""
     raw = normalize_chart(raw)
     features = signal_features(raw).sort_values(["track_id", "date"]).reset_index(drop=True)
     # Mark archived first-observation convention deliberately; rank 0 is not a true rank.
@@ -142,7 +142,10 @@ def candidate_features(raw, history_days=30):
     depth = raw.groupby("date")["rank"].max()
     winner = raw.loc[raw["rank"].eq(1)].set_index("date")["track_id"]
     pool["target"] = pool.origin + pd.Timedelta(days=1)
-    pool = pool[pool.origin.isin(depth.index) & pool.target.isin(winner.index)].copy()
+    if forward:
+        pool = pool[pool.origin.eq(depth.index.max())].copy()
+    else:
+        pool = pool[pool.origin.isin(depth.index) & pool.target.isin(winner.index)].copy()
     pool["depth"] = pool.origin.map(depth)
     pool["is_current"] = pool.age.eq(0).astype(int)
     pool["is_leader"] = (pool.age.eq(0) & pool["rank"].eq(1)).astype(int)
@@ -194,9 +197,11 @@ def candidate_features(raw, history_days=30):
         ignore_index=True,
     )
     pool = pool.sort_values(["origin", "track_id"]).reset_index(drop=True)
-    if (
-        pool.duplicated(["origin", "track_id"]).any()
-        or not pool.groupby("origin").y.sum().eq(1).all()
+    if forward:
+        # Keep the shared feature schema without fabricating an OTHER win.
+        pool["y"] = np.nan
+    if pool.duplicated(["origin", "track_id"]).any() or (
+        not forward and not pool.groupby("origin").y.sum().eq(1).all()
     ):
         raise ValueError("Invalid candidate universe")
     if not np.isfinite(pool[sorted(all_cols)].to_numpy()).all():
@@ -307,6 +312,12 @@ def fit_variant(train, group, family, cols):
         return lambda r: ((r[cols].to_numpy(dtype=float) - mean) / scale) @ fit.x
     if family != "xgb":
         raise ValueError(family)
+    model = fit_challenger_xgb(matrix, group)
+    return lambda r: model.predict(r[cols].to_numpy(dtype=float), output_margin=True).astype(float)
+
+
+def fit_challenger_xgb(matrix, group):
+    """Expose the fitted estimator for native XGBoost export."""
     weights = 1 / group.sizes[group.index]
     model = XGBClassifier(
         n_estimators=120,
@@ -319,7 +330,7 @@ def fit_variant(train, group, family, cols):
         eval_metric="logloss",
     )
     model.fit(matrix, group.y, sample_weight=weights / weights.mean())
-    return lambda r: model.predict(r[cols].to_numpy(dtype=float), output_margin=True).astype(float)
+    return model
 
 
 def calibration(scores, group):

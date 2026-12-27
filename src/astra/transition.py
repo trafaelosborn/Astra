@@ -204,6 +204,12 @@ def fit_binary(train, label, family, cols=DAY):
         model = LogisticRegression(C=0.5, max_iter=1000, random_state=42)
         model.fit(scaler.transform(train[cols]), y)
         return lambda r: model.decision_function(scaler.transform(r[cols]))
+    model = fit_binary_xgb(train, label, cols)
+    return lambda r: model.predict(r[cols].to_numpy(), output_margin=True).astype(float)
+
+
+def fit_binary_xgb(train, label, cols=DAY):
+    """Expose the fitted estimator for native XGBoost export."""
     model = XGBClassifier(
         n_estimators=100,
         max_depth=2,
@@ -214,8 +220,8 @@ def fit_binary(train, label, family, cols=DAY):
         random_state=42,
         objective="binary:logistic",
     )
-    model.fit(train[cols].to_numpy(), y)
-    return lambda r: model.predict(r[cols].to_numpy(), output_margin=True).astype(float)
+    model.fit(train[cols].to_numpy(), train[label].to_numpy())
+    return model
 
 
 def tf_setup():
