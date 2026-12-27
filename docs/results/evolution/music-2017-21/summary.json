@@ -1,0 +1,71 @@
+{
+  "input": "data/research/us-2017-2021-top100.csv",
+  "sha256": "fe46f55c5423a2f3955f14454c193891adc2ca36e2809283673741087d9e0229",
+  "cutoffs": [
+    "2019-12-31",
+    "2020-06-30",
+    "2020-12-31",
+    "2021-12-31"
+  ],
+  "max_rank": null,
+  "history_days": 30,
+  "splits": {
+    "train": {
+      "days": 1077,
+      "rows": 222321
+    },
+    "calibration": {
+      "days": 182,
+      "rows": 44057
+    },
+    "validation": {
+      "days": 184,
+      "rows": 41878
+    },
+    "test": {
+      "days": 365,
+      "rows": 84941
+    }
+  },
+  "selected": "linear:seasonal",
+  "marius_recency_selected": "linear:full_no_vbrd",
+  "selected_test": {
+    "days": 365,
+    "log_loss": 0.628390277763687,
+    "brier": 0.234352436647078,
+    "top1": 0.852054794520548,
+    "changed_days": 54,
+    "changed_hits": 0,
+    "changed_log_loss": 3.5441210405368273,
+    "stale_winners": 0,
+    "other_winners": 19,
+    "stale_picks": 0,
+    "stale_mass": 0.0034056029220893014
+  },
+  "marius_test": {
+    "days": 365,
+    "log_loss": 0.6274221930597887,
+    "brier": 0.23371619536982022,
+    "top1": 0.852054794520548,
+    "changed_days": 54,
+    "changed_hits": 0,
+    "changed_log_loss": 3.5269118862098243,
+    "stale_winners": 0,
+    "other_winners": 19,
+    "stale_picks": 0,
+    "stale_mass": 0.003449922312279605
+  },
+  "persistence": {
+    "days": 365,
+    "log_loss": 0.7382573261529053,
+    "brier": 0.2711086044750504,
+    "top1": 0.852054794520548,
+    "changed_days": 54,
+    "changed_hits": 0,
+    "changed_log_loss": 4.364616453688854,
+    "stale_winners": 0,
+    "other_winners": 19,
+    "stale_picks": 0,
+    "stale_mass": 0.0006695844949611606
+  }
+}

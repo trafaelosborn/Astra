@@ -1,0 +1,12 @@
+{
+  "features": {
+    "profile": "market"
+  },
+  "model": {
+    "mode": "xgb",
+    "target": "censored",
+    "assignment": "ordered",
+    "max_depth": 3,
+    "prediction_weight": 0.5
+  }
+}

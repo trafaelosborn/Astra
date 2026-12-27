@@ -1,0 +1,1353 @@
+{
+  "existing-summary": {
+    "horizon": 1,
+    "train_rows": 19560,
+    "train_exits": 28,
+    "train_end": "2023-12-31",
+    "cal_end": "2024-06-30",
+    "first_cal_target": "2024-01-01",
+    "last_cal_target": "2024-06-30",
+    "val_end": "2024-12-31",
+    "test_end": "2025-08-12",
+    "calibration": {
+      "rank_groups": [
+        {
+          "rows": 174,
+          "offset": 0.0018654602609471382,
+          "multiplier": 1.1019758371749884
+        },
+        {
+          "rows": 696,
+          "offset": 0.00605936527858475,
+          "multiplier": 1.0031437840463946
+        },
+        {
+          "rows": 4344,
+          "offset": 0.00015499205148916673,
+          "multiplier": 0.9557115567668613
+        }
+      ],
+      "shared_rho": 0.2506467466571628,
+      "days": 174
+    },
+    "method": "Fixed XGBoost growth quantiles at 10/50/90%, calibrated by ranks 1, 2\u20135, 6\u201330. Fit chart exits at the observed chart floor as an upper bound. Score exact observations only.",
+    "val": {
+      "days": 181,
+      "incumbent": {
+        "eligible": 181,
+        "observed": 181,
+        "mae": 140400.22797819565,
+        "unchanged_mae": 209653.8453038674,
+        "median_absolute_percent_error": 3.0259693744392857,
+        "coverage80": 0.8397790055248618,
+        "mean_log_sigma": 0.06498458143742201,
+        "bias_streams": 7261.268665581355
+      },
+      "challengers": {
+        "eligible": 724,
+        "observed": 724,
+        "mae": 95014.36753092373,
+        "unchanged_mae": 140490.2458563536,
+        "median_absolute_percent_error": 2.5207041451991485,
+        "coverage80": 0.8052486187845304,
+        "mean_log_sigma": 0.05185190410540486,
+        "bias_streams": 11852.703414288835
+      },
+      "top30": {
+        "eligible": 5430,
+        "observed": 5414,
+        "mae": 60612.258490399334,
+        "unchanged_mae": 92175.23365349096,
+        "median_absolute_percent_error": 2.684027313813231,
+        "coverage80": 0.782785371259697,
+        "mean_log_sigma": 0.04989512618179282,
+        "bias_streams": 1710.167106328272
+      }
+    },
+    "test": {
+      "days": 224,
+      "incumbent": {
+        "eligible": 224,
+        "observed": 224,
+        "mae": 96521.62101123093,
+        "unchanged_mae": 161623.29017857142,
+        "median_absolute_percent_error": 2.3937996768071956,
+        "coverage80": 0.8482142857142857,
+        "mean_log_sigma": 0.060694123205199506,
+        "bias_streams": 14106.989652620838
+      },
+      "challengers": {
+        "eligible": 896,
+        "observed": 896,
+        "mae": 63994.593673193616,
+        "unchanged_mae": 107995.640625,
+        "median_absolute_percent_error": 2.49899367721878,
+        "coverage80": 0.8113839285714286,
+        "mean_log_sigma": 0.052429984931352404,
+        "bias_streams": 16289.397245296186
+      },
+      "top30": {
+        "eligible": 6720,
+        "observed": 6719,
+        "mae": 43195.931492672,
+        "unchanged_mae": 73201.63327876171,
+        "median_absolute_percent_error": 2.6054065440766605,
+        "coverage80": 0.795951778538473,
+        "mean_log_sigma": 0.04843662415002287,
+        "bias_streams": 2951.7967337679925
+      }
+    }
+  },
+  "stress": {
+    "all": {
+      "trade_days": 9,
+      "net_by_date": {
+        "2025-01-11": -0.08,
+        "2025-02-04": -0.06,
+        "2025-02-08": 0.38,
+        "2025-04-16": -0.06,
+        "2025-04-17": -0.06,
+        "2025-04-18": -0.11,
+        "2025-04-19": -0.23,
+        "2025-04-26": 0.68,
+        "2025-07-22": -0.17
+      },
+      "extra_cents_net": {
+        "0": 0.29,
+        "1": 0.18,
+        "2": 0.07,
+        "3": -0.06
+      },
+      "net_excluding_each_traded_date": {
+        "2025-01-11": 0.37,
+        "2025-02-04": 0.35,
+        "2025-02-08": -0.09,
+        "2025-04-16": 0.35,
+        "2025-04-17": 0.35,
+        "2025-04-18": 0.4,
+        "2025-04-19": 0.52,
+        "2025-04-26": -0.39,
+        "2025-07-22": 0.46
+      }
+    },
+    "positive_bid": {
+      "trade_days": 8,
+      "net_by_date": {
+        "2025-01-11": -0.08,
+        "2025-02-04": -0.06,
+        "2025-02-08": 0.38,
+        "2025-04-16": -0.06,
+        "2025-04-17": -0.06,
+        "2025-04-18": -0.11,
+        "2025-04-19": -0.23,
+        "2025-04-26": 0.68
+      },
+      "extra_cents_net": {
+        "0": 0.46,
+        "1": 0.37,
+        "2": 0.28,
+        "3": 0.17
+      },
+      "net_excluding_each_traded_date": {
+        "2025-01-11": 0.54,
+        "2025-02-04": 0.52,
+        "2025-02-08": 0.08,
+        "2025-04-16": 0.52,
+        "2025-04-17": 0.52,
+        "2025-04-18": 0.57,
+        "2025-04-19": 0.69,
+        "2025-04-26": -0.22
+      }
+    },
+    "alternative_seeds": {
+      "41030": {
+        "volume_picks_changed": 0,
+        "hits": {
+          "dynamic_log": 185,
+          "hybrid": 192,
+          "persistence": 186,
+          "volume": 192
+        },
+        "paper": {
+          "hybrid": {
+            "trades": 12,
+            "wins": 1,
+            "net_profit": -0.81
+          },
+          "volume": {
+            "trades": 11,
+            "wins": 2,
+            "net_profit": 0.29
+          }
+        }
+      },
+      "41031": {
+        "volume_picks_changed": 0,
+        "hits": {
+          "dynamic_log": 185,
+          "hybrid": 192,
+          "persistence": 186,
+          "volume": 192
+        },
+        "paper": {
+          "hybrid": {
+            "trades": 12,
+            "wins": 1,
+            "net_profit": -0.81
+          },
+          "volume": {
+            "trades": 11,
+            "wins": 2,
+            "net_profit": 0.29
+          }
+        }
+      },
+      "41032": {
+        "volume_picks_changed": 0,
+        "hits": {
+          "dynamic_log": 185,
+          "hybrid": 192,
+          "persistence": 186,
+          "volume": 192
+        },
+        "paper": {
+          "hybrid": {
+            "trades": 12,
+            "wins": 1,
+            "net_profit": -0.81
+          },
+          "volume": {
+            "trades": 11,
+            "wins": 2,
+            "net_profit": 0.29
+          }
+        }
+      }
+    }
+  },
+  "race-summary": {
+    "cohort": "h1",
+    "draws": 32768,
+    "seed": 41029,
+    "selection_through": "2024-12-31",
+    "val_days": 181,
+    "validation_brier": {
+      "0.0": 0.27045573560051306,
+      "0.25": 0.26069700571793525,
+      "0.5": 0.25914238974447784,
+      "0.75": 0.26579188768014067,
+      "1.0": 0.28064549952492407
+    },
+    "volume_weight": 0.5,
+    "chart": {
+      "debut_only": {
+        "days": 224,
+        "changes": 38,
+        "named_correct": 187,
+        "accuracy": 0.8348214285714286,
+        "category_correct": 188,
+        "other_correct": 1,
+        "named_changed_hits": 3,
+        "false_alarms": 2,
+        "calls": 8,
+        "true_change_calls": 6,
+        "outside_catalog": 7,
+        "release_winners": 3,
+        "release_hits": 2,
+        "brier": 0.2500092401891612,
+        "change_brier": 0.10621832789832217,
+        "brier_improvement_vs_prior": 0.007987437624008505,
+        "gains_vs_persistence": 3,
+        "losses_vs_persistence": 2,
+        "accuracy_diff": 0.004464285714285714,
+        "exact_p": 1.0,
+        "failures": {
+          "correct": 187,
+          "missed_change": 26,
+          "winner_outside_catalog": 7,
+          "unnecessary_switch": 2,
+          "unnamed_pick": 1,
+          "wrong_challenger": 1
+        },
+        "blocks": 32,
+        "accuracy_diff_ci95": [
+          -0.013392857142857142,
+          0.022321428571428572
+        ],
+        "brier_improvement_ci95": [
+          -0.0005475495660100236,
+          0.018567346494548824
+        ]
+      },
+      "dynamic_log": {
+        "days": 224,
+        "changes": 38,
+        "named_correct": 185,
+        "accuracy": 0.8258928571428571,
+        "category_correct": 186,
+        "other_correct": 1,
+        "named_changed_hits": 1,
+        "false_alarms": 2,
+        "calls": 6,
+        "true_change_calls": 4,
+        "outside_catalog": 7,
+        "release_winners": 3,
+        "release_hits": 0,
+        "brier": 0.2579966778131697,
+        "change_brier": 0.10814894037695288,
+        "brier_improvement_vs_prior": 0.0,
+        "gains_vs_persistence": 1,
+        "losses_vs_persistence": 2,
+        "accuracy_diff": -0.004464285714285714,
+        "exact_p": 1.0,
+        "failures": {
+          "correct": 185,
+          "missed_change": 28,
+          "winner_outside_catalog": 7,
+          "unnecessary_switch": 2,
+          "unnamed_pick": 1,
+          "wrong_challenger": 1
+        },
+        "blocks": 32,
+        "accuracy_diff_ci95": [
+          -0.017857142857142856,
+          0.008928571428571428
+        ],
+        "brier_improvement_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "existing_only": {
+        "days": 224,
+        "changes": 38,
+        "named_correct": 190,
+        "accuracy": 0.8482142857142857,
+        "category_correct": 191,
+        "other_correct": 1,
+        "named_changed_hits": 9,
+        "false_alarms": 5,
+        "calls": 19,
+        "true_change_calls": 14,
+        "outside_catalog": 7,
+        "release_winners": 3,
+        "release_hits": 0,
+        "brier": 0.21942751895059073,
+        "change_brier": 0.08920535704904399,
+        "brier_improvement_vs_prior": 0.038569158862578994,
+        "gains_vs_persistence": 9,
+        "losses_vs_persistence": 5,
+        "accuracy_diff": 0.017857142857142856,
+        "exact_p": 0.4239501953125,
+        "failures": {
+          "correct": 190,
+          "missed_change": 18,
+          "winner_outside_catalog": 7,
+          "unnecessary_switch": 5,
+          "wrong_challenger": 3,
+          "unnamed_pick": 1
+        },
+        "blocks": 32,
+        "accuracy_diff_ci95": [
+          -0.013392857142857142,
+          0.05357142857142857
+        ],
+        "brier_improvement_ci95": [
+          0.006186946713606497,
+          0.07776683050230163
+        ]
+      },
+      "hybrid": {
+        "days": 224,
+        "changes": 38,
+        "named_correct": 192,
+        "accuracy": 0.8571428571428571,
+        "category_correct": 193,
+        "other_correct": 1,
+        "named_changed_hits": 6,
+        "false_alarms": 0,
+        "calls": 10,
+        "true_change_calls": 10,
+        "outside_catalog": 7,
+        "release_winners": 3,
+        "release_hits": 1,
+        "brier": 0.2216812778112137,
+        "change_brier": 0.090912759374508,
+        "brier_improvement_vs_prior": 0.03631540000195602,
+        "gains_vs_persistence": 6,
+        "losses_vs_persistence": 0,
+        "accuracy_diff": 0.026785714285714284,
+        "exact_p": 0.03125,
+        "failures": {
+          "correct": 192,
+          "missed_change": 22,
+          "winner_outside_catalog": 7,
+          "wrong_challenger": 2,
+          "unnamed_pick": 1
+        },
+        "blocks": 32,
+        "accuracy_diff_ci95": [
+          0.004464285714285714,
+          0.049107142857142856
+        ],
+        "brier_improvement_ci95": [
+          0.018863236429064064,
+          0.057929954994272885
+        ]
+      },
+      "persistence": {
+        "days": 224,
+        "changes": 38,
+        "named_correct": 186,
+        "accuracy": 0.8303571428571429,
+        "category_correct": 186,
+        "other_correct": 0,
+        "named_changed_hits": 0,
+        "false_alarms": 0,
+        "calls": 0,
+        "true_change_calls": 0,
+        "outside_catalog": 7,
+        "release_winners": 3,
+        "release_hits": 0,
+        "brier": 0.3392857142857143,
+        "change_brier": 0.16964285714285715,
+        "brier_improvement_vs_prior": -0.0812890364725446,
+        "gains_vs_persistence": 0,
+        "losses_vs_persistence": 0,
+        "accuracy_diff": 0.0,
+        "exact_p": 1.0,
+        "failures": {
+          "correct": 186,
+          "missed_change": 31,
+          "winner_outside_catalog": 7
+        },
+        "blocks": 32,
+        "accuracy_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "brier_improvement_ci95": [
+          -0.13440297745202076,
+          -0.03371877791554485
+        ]
+      },
+      "volume": {
+        "days": 224,
+        "changes": 38,
+        "named_correct": 192,
+        "accuracy": 0.8571428571428571,
+        "category_correct": 193,
+        "other_correct": 1,
+        "named_changed_hits": 11,
+        "false_alarms": 5,
+        "calls": 21,
+        "true_change_calls": 16,
+        "outside_catalog": 7,
+        "release_winners": 3,
+        "release_hits": 2,
+        "brier": 0.21057332802831086,
+        "change_brier": 0.08644406130188904,
+        "brier_improvement_vs_prior": 0.04742334978485885,
+        "gains_vs_persistence": 11,
+        "losses_vs_persistence": 5,
+        "accuracy_diff": 0.026785714285714284,
+        "exact_p": 0.210113525390625,
+        "failures": {
+          "correct": 192,
+          "missed_change": 16,
+          "winner_outside_catalog": 7,
+          "unnecessary_switch": 5,
+          "wrong_challenger": 3,
+          "unnamed_pick": 1
+        },
+        "blocks": 32,
+        "accuracy_diff_ci95": [
+          -0.004464285714285714,
+          0.0625
+        ],
+        "brier_improvement_ci95": [
+          0.01535070780673389,
+          0.085249845978792
+        ]
+      },
+      "volume_raw": {
+        "days": 224,
+        "changes": 38,
+        "named_correct": 192,
+        "accuracy": 0.8571428571428571,
+        "category_correct": 193,
+        "other_correct": 1,
+        "named_changed_hits": 11,
+        "false_alarms": 5,
+        "calls": 21,
+        "true_change_calls": 16,
+        "outside_catalog": 7,
+        "release_winners": 3,
+        "release_hits": 2,
+        "brier": 0.21048027779369521,
+        "change_brier": 0.08641668483153794,
+        "brier_improvement_vs_prior": 0.04751640001947446,
+        "gains_vs_persistence": 11,
+        "losses_vs_persistence": 5,
+        "accuracy_diff": 0.026785714285714284,
+        "exact_p": 0.210113525390625,
+        "failures": {
+          "correct": 192,
+          "missed_change": 16,
+          "winner_outside_catalog": 7,
+          "unnecessary_switch": 5,
+          "wrong_challenger": 3,
+          "unnamed_pick": 1
+        },
+        "blocks": 32,
+        "accuracy_diff_ci95": [
+          -0.004464285714285714,
+          0.0625
+        ],
+        "brier_improvement_ci95": [
+          0.015413971383347193,
+          0.0853451815765669
+        ]
+      }
+    },
+    "without_both_wallen": {
+      "debut_only": {
+        "days": 222,
+        "changes": 36,
+        "named_correct": 185,
+        "accuracy": 0.8333333333333334,
+        "category_correct": 186,
+        "other_correct": 1,
+        "named_changed_hits": 1,
+        "false_alarms": 2,
+        "calls": 6,
+        "true_change_calls": 4,
+        "outside_catalog": 7,
+        "release_winners": 1,
+        "release_hits": 0,
+        "brier": 0.2481777279863739,
+        "change_brier": 0.10673456033100918,
+        "brier_improvement_vs_prior": 0.0018831840863374812,
+        "gains_vs_persistence": 1,
+        "losses_vs_persistence": 2,
+        "accuracy_diff": -0.0045045045045045045,
+        "exact_p": 1.0,
+        "failures": {
+          "correct": 185,
+          "missed_change": 26,
+          "winner_outside_catalog": 7,
+          "unnecessary_switch": 2,
+          "unnamed_pick": 1,
+          "wrong_challenger": 1
+        },
+        "blocks": 32,
+        "accuracy_diff_ci95": [
+          -0.0182648401826484,
+          0.00904977375565611
+        ],
+        "brier_improvement_ci95": [
+          -0.0010947149220476092,
+          0.007188814919071691
+        ]
+      },
+      "dynamic_log": {
+        "days": 222,
+        "changes": 36,
+        "named_correct": 185,
+        "accuracy": 0.8333333333333334,
+        "category_correct": 186,
+        "other_correct": 1,
+        "named_changed_hits": 1,
+        "false_alarms": 2,
+        "calls": 6,
+        "true_change_calls": 4,
+        "outside_catalog": 7,
+        "release_winners": 1,
+        "release_hits": 0,
+        "brier": 0.2500609120727114,
+        "change_brier": 0.10692515236334783,
+        "brier_improvement_vs_prior": 0.0,
+        "gains_vs_persistence": 1,
+        "losses_vs_persistence": 2,
+        "accuracy_diff": -0.0045045045045045045,
+        "exact_p": 1.0,
+        "failures": {
+          "correct": 185,
+          "missed_change": 26,
+          "winner_outside_catalog": 7,
+          "unnecessary_switch": 2,
+          "unnamed_pick": 1,
+          "wrong_challenger": 1
+        },
+        "blocks": 32,
+        "accuracy_diff_ci95": [
+          -0.0182648401826484,
+          0.00904977375565611
+        ],
+        "brier_improvement_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "existing_only": {
+        "days": 222,
+        "changes": 36,
+        "named_correct": 190,
+        "accuracy": 0.8558558558558559,
+        "category_correct": 191,
+        "other_correct": 1,
+        "named_changed_hits": 9,
+        "false_alarms": 5,
+        "calls": 19,
+        "true_change_calls": 14,
+        "outside_catalog": 7,
+        "release_winners": 1,
+        "release_hits": 0,
+        "brier": 0.21060382392631033,
+        "change_brier": 0.08720830616539682,
+        "brier_improvement_vs_prior": 0.03945708814640106,
+        "gains_vs_persistence": 9,
+        "losses_vs_persistence": 5,
+        "accuracy_diff": 0.018018018018018018,
+        "exact_p": 0.4239501953125,
+        "failures": {
+          "correct": 190,
+          "missed_change": 16,
+          "winner_outside_catalog": 7,
+          "unnecessary_switch": 5,
+          "wrong_challenger": 3,
+          "unnamed_pick": 1
+        },
+        "blocks": 32,
+        "accuracy_diff_ci95": [
+          -0.0136986301369863,
+          0.05405405405405406
+        ],
+        "brier_improvement_ci95": [
+          0.0069328171691946175,
+          0.07887954482101164
+        ]
+      },
+      "hybrid": {
+        "days": 222,
+        "changes": 36,
+        "named_correct": 191,
+        "accuracy": 0.8603603603603603,
+        "category_correct": 192,
+        "other_correct": 1,
+        "named_changed_hits": 5,
+        "false_alarms": 0,
+        "calls": 9,
+        "true_change_calls": 9,
+        "outside_catalog": 7,
+        "release_winners": 1,
+        "release_hits": 0,
+        "brier": 0.21684604934636478,
+        "change_brier": 0.0904849983139018,
+        "brier_improvement_vs_prior": 0.033214862726346654,
+        "gains_vs_persistence": 5,
+        "losses_vs_persistence": 0,
+        "accuracy_diff": 0.02252252252252252,
+        "exact_p": 0.0625,
+        "failures": {
+          "correct": 191,
+          "missed_change": 21,
+          "winner_outside_catalog": 7,
+          "wrong_challenger": 2,
+          "unnamed_pick": 1
+        },
+        "blocks": 32,
+        "accuracy_diff_ci95": [
+          0.004484304932735426,
+          0.04524886877828054
+        ],
+        "brier_improvement_ci95": [
+          0.015711993946423343,
+          0.05496180503333464
+        ]
+      },
+      "persistence": {
+        "days": 222,
+        "changes": 36,
+        "named_correct": 186,
+        "accuracy": 0.8378378378378378,
+        "category_correct": 186,
+        "other_correct": 0,
+        "named_changed_hits": 0,
+        "false_alarms": 0,
+        "calls": 0,
+        "true_change_calls": 0,
+        "outside_catalog": 7,
+        "release_winners": 1,
+        "release_hits": 0,
+        "brier": 0.32432432432432434,
+        "change_brier": 0.16216216216216217,
+        "brier_improvement_vs_prior": -0.07426341225161293,
+        "gains_vs_persistence": 0,
+        "losses_vs_persistence": 0,
+        "accuracy_diff": 0.0,
+        "exact_p": 1.0,
+        "failures": {
+          "correct": 186,
+          "missed_change": 29,
+          "winner_outside_catalog": 7
+        },
+        "blocks": 32,
+        "accuracy_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "brier_improvement_ci95": [
+          -0.12654425534343303,
+          -0.02798887293184934
+        ]
+      },
+      "volume": {
+        "days": 222,
+        "changes": 36,
+        "named_correct": 190,
+        "accuracy": 0.8558558558558559,
+        "category_correct": 191,
+        "other_correct": 1,
+        "named_changed_hits": 9,
+        "false_alarms": 5,
+        "calls": 19,
+        "true_change_calls": 14,
+        "outside_catalog": 7,
+        "release_winners": 1,
+        "release_hits": 0,
+        "brier": 0.20827311493574885,
+        "change_brier": 0.0866576461582103,
+        "brier_improvement_vs_prior": 0.04178779713696258,
+        "gains_vs_persistence": 9,
+        "losses_vs_persistence": 5,
+        "accuracy_diff": 0.018018018018018018,
+        "exact_p": 0.4239501953125,
+        "failures": {
+          "correct": 190,
+          "missed_change": 16,
+          "winner_outside_catalog": 7,
+          "unnecessary_switch": 5,
+          "wrong_challenger": 3,
+          "unnamed_pick": 1
+        },
+        "blocks": 32,
+        "accuracy_diff_ci95": [
+          -0.0136986301369863,
+          0.05405405405405406
+        ],
+        "brier_improvement_ci95": [
+          0.009741997181959386,
+          0.0802373775914857
+        ]
+      },
+      "volume_raw": {
+        "days": 222,
+        "changes": 36,
+        "named_correct": 190,
+        "accuracy": 0.8558558558558559,
+        "category_correct": 191,
+        "other_correct": 1,
+        "named_changed_hits": 9,
+        "false_alarms": 5,
+        "calls": 19,
+        "true_change_calls": 14,
+        "outside_catalog": 7,
+        "release_winners": 1,
+        "release_hits": 0,
+        "brier": 0.20826638923915067,
+        "change_brier": 0.08665164378834177,
+        "brier_improvement_vs_prior": 0.041794522833560735,
+        "gains_vs_persistence": 9,
+        "losses_vs_persistence": 5,
+        "accuracy_diff": 0.018018018018018018,
+        "exact_p": 0.4239501953125,
+        "failures": {
+          "correct": 190,
+          "missed_change": 16,
+          "winner_outside_catalog": 7,
+          "unnecessary_switch": 5,
+          "wrong_challenger": 3,
+          "unnamed_pick": 1
+        },
+        "blocks": 32,
+        "accuracy_diff_ci95": [
+          -0.0136986301369863,
+          0.05405405405405406
+        ],
+        "brier_improvement_ci95": [
+          0.009744018269514557,
+          0.08024087034050666
+        ]
+      }
+    }
+  },
+  "debut-summary": {
+    "val": {
+      "all": {
+        "groups": {
+          "rows": 1223,
+          "dates": 13,
+          "charted": 18,
+          "winners": 1,
+          "beat_observable": 1223,
+          "beats": 2,
+          "first_on_date": 18,
+          "volume_scored": 18,
+          "volume_dates": 11,
+          "entry_brier": 0.010777556442788242,
+          "date_entry_brier": 0.010550671944611583,
+          "race_brier": 0.0006945458258321708,
+          "date_race_brier": 0.0005452409139103793,
+          "beat_brier": 0.0014033392307017303,
+          "date_beat_brier": 0.0012085967102017049,
+          "mae": 470994.80795847357,
+          "date_mae": 438057.3119961672,
+          "coverage80": 0.7222222222222222,
+          "date_coverage80": 0.7272727272727273,
+          "constant_mae": 602580.3004264168,
+          "date_constant_mae": 558971.1532611116
+        },
+        "tracks": {
+          "rows": 1333,
+          "dates": 13,
+          "charted": 63,
+          "winners": 1,
+          "beat_observable": 1333,
+          "beats": 2,
+          "first_on_date": 63,
+          "volume_scored": 63,
+          "volume_dates": 11,
+          "entry_brier": 0.02240326169612108,
+          "date_entry_brier": 0.021138080458367105,
+          "race_brier": 0.0006187783347391044,
+          "date_race_brier": 0.00044735499873719664,
+          "beat_brier": 0.001341771350051943,
+          "date_beat_brier": 0.001060312634900553,
+          "mae": 385577.69775915524,
+          "date_mae": 386374.791484303,
+          "coverage80": 0.7777777777777778,
+          "date_coverage80": 0.7248803827751197
+        }
+      },
+      "without_may16": {
+        "groups": {
+          "rows": 1223,
+          "dates": 13,
+          "charted": 18,
+          "winners": 1,
+          "beat_observable": 1223,
+          "beats": 2,
+          "first_on_date": 18,
+          "volume_scored": 18,
+          "volume_dates": 11,
+          "entry_brier": 0.010777556442788242,
+          "date_entry_brier": 0.010550671944611583,
+          "race_brier": 0.0006945458258321708,
+          "date_race_brier": 0.0005452409139103793,
+          "beat_brier": 0.0014033392307017303,
+          "date_beat_brier": 0.0012085967102017049,
+          "mae": 470994.80795847357,
+          "date_mae": 438057.3119961672,
+          "coverage80": 0.7222222222222222,
+          "date_coverage80": 0.7272727272727273,
+          "constant_mae": 602580.3004264168,
+          "date_constant_mae": 558971.1532611116
+        },
+        "tracks": {
+          "rows": 1333,
+          "dates": 13,
+          "charted": 63,
+          "winners": 1,
+          "beat_observable": 1333,
+          "beats": 2,
+          "first_on_date": 63,
+          "volume_scored": 63,
+          "volume_dates": 11,
+          "entry_brier": 0.02240326169612108,
+          "date_entry_brier": 0.021138080458367105,
+          "race_brier": 0.0006187783347391044,
+          "date_race_brier": 0.00044735499873719664,
+          "beat_brier": 0.001341771350051943,
+          "date_beat_brier": 0.001060312634900553,
+          "mae": 385577.69775915524,
+          "date_mae": 386374.791484303,
+          "coverage80": 0.7777777777777778,
+          "date_coverage80": 0.7248803827751197
+        }
+      },
+      "without_both_wallen": {
+        "groups": {
+          "rows": 1223,
+          "dates": 13,
+          "charted": 18,
+          "winners": 1,
+          "beat_observable": 1223,
+          "beats": 2,
+          "first_on_date": 18,
+          "volume_scored": 18,
+          "volume_dates": 11,
+          "entry_brier": 0.010777556442788242,
+          "date_entry_brier": 0.010550671944611583,
+          "race_brier": 0.0006945458258321708,
+          "date_race_brier": 0.0005452409139103793,
+          "beat_brier": 0.0014033392307017303,
+          "date_beat_brier": 0.0012085967102017049,
+          "mae": 470994.80795847357,
+          "date_mae": 438057.3119961672,
+          "coverage80": 0.7222222222222222,
+          "date_coverage80": 0.7272727272727273,
+          "constant_mae": 602580.3004264168,
+          "date_constant_mae": 558971.1532611116
+        },
+        "tracks": {
+          "rows": 1333,
+          "dates": 13,
+          "charted": 63,
+          "winners": 1,
+          "beat_observable": 1333,
+          "beats": 2,
+          "first_on_date": 63,
+          "volume_scored": 63,
+          "volume_dates": 11,
+          "entry_brier": 0.02240326169612108,
+          "date_entry_brier": 0.021138080458367105,
+          "race_brier": 0.0006187783347391044,
+          "date_race_brier": 0.00044735499873719664,
+          "beat_brier": 0.001341771350051943,
+          "date_beat_brier": 0.001060312634900553,
+          "mae": 385577.69775915524,
+          "date_mae": 386374.791484303,
+          "coverage80": 0.7777777777777778,
+          "date_coverage80": 0.7248803827751197
+        }
+      }
+    },
+    "test": {
+      "all": {
+        "groups": {
+          "rows": 781,
+          "dates": 10,
+          "charted": 20,
+          "winners": 3,
+          "beat_observable": 781,
+          "beats": 5,
+          "first_on_date": 20,
+          "volume_scored": 20,
+          "volume_dates": 9,
+          "entry_brier": 0.01628441754088865,
+          "date_entry_brier": 0.017574491452509628,
+          "race_brier": 0.0011753662740966728,
+          "date_race_brier": 0.0009084549048597341,
+          "beat_brier": 0.0035079357908416498,
+          "date_beat_brier": 0.0041311831132240535,
+          "mae": 460151.94179628993,
+          "date_mae": 446188.613133536,
+          "coverage80": 0.85,
+          "date_coverage80": 0.8703703703703703,
+          "constant_mae": 645739.923816495,
+          "date_constant_mae": 620763.6877074188
+        },
+        "tracks": {
+          "rows": 830,
+          "dates": 10,
+          "charted": 48,
+          "winners": 3,
+          "beat_observable": 830,
+          "beats": 9,
+          "first_on_date": 48,
+          "volume_scored": 48,
+          "volume_dates": 9,
+          "entry_brier": 0.017332279873900562,
+          "date_entry_brier": 0.018416976764938482,
+          "race_brier": 0.0013366639939507087,
+          "date_race_brier": 0.0010225066863348109,
+          "beat_brier": 0.006707247239078406,
+          "date_beat_brier": 0.0062166450001836125,
+          "mae": 346949.30469914223,
+          "date_mae": 413025.04894557304,
+          "coverage80": 0.9375,
+          "date_coverage80": 0.8703703703703703
+        }
+      },
+      "without_may16": {
+        "groups": {
+          "rows": 685,
+          "dates": 9,
+          "charted": 18,
+          "winners": 2,
+          "beat_observable": 685,
+          "beats": 4,
+          "first_on_date": 18,
+          "volume_scored": 18,
+          "volume_dates": 8,
+          "entry_brier": 0.017350030539247354,
+          "date_entry_brier": 0.01856267663699033,
+          "race_brier": 0.0010934664167626931,
+          "date_race_brier": 0.0008138659074980186,
+          "beat_brier": 0.003780630123418808,
+          "date_beat_brier": 0.004416631447441721,
+          "mae": 437820.8926377075,
+          "date_mae": 419320.7667472865,
+          "coverage80": 0.8333333333333334,
+          "date_coverage80": 0.8541666666666666,
+          "constant_mae": 586505.6931294389,
+          "date_constant_mae": 551003.1486708461
+        },
+        "tracks": {
+          "rows": 706,
+          "dates": 9,
+          "charted": 18,
+          "winners": 2,
+          "beat_observable": 706,
+          "beats": 4,
+          "first_on_date": 18,
+          "volume_scored": 18,
+          "volume_dates": 8,
+          "entry_brier": 0.018996445075456933,
+          "date_entry_brier": 0.01959027698607423,
+          "race_brier": 0.0010584431302024014,
+          "date_race_brier": 0.0008115932132607282,
+          "beat_brier": 0.0036756794197477056,
+          "date_beat_brier": 0.004244313854959214,
+          "mae": 446181.95866102446,
+          "date_mae": 428726.96602351806,
+          "coverage80": 0.8333333333333334,
+          "date_coverage80": 0.8541666666666666
+        }
+      },
+      "without_both_wallen": {
+        "groups": {
+          "rows": 592,
+          "dates": 8,
+          "charted": 14,
+          "winners": 1,
+          "beat_observable": 592,
+          "beats": 3,
+          "first_on_date": 14,
+          "volume_scored": 14,
+          "volume_dates": 7,
+          "entry_brier": 0.015313542828280326,
+          "date_entry_brier": 0.01709382631736346,
+          "race_brier": 0.0009573208328613357,
+          "date_race_brier": 0.0006705849491227251,
+          "beat_brier": 0.004168254009603733,
+          "date_beat_brier": 0.004804563522382053,
+          "mae": 540252.7622084329,
+          "date_mae": 467893.82640544616,
+          "coverage80": 0.7857142857142857,
+          "date_coverage80": 0.8333333333333333,
+          "constant_mae": 629081.7792647595,
+          "date_constant_mae": 567219.3996729932
+        },
+        "tracks": {
+          "rows": 613,
+          "dates": 8,
+          "charted": 14,
+          "winners": 1,
+          "beat_observable": 613,
+          "beats": 3,
+          "first_on_date": 14,
+          "volume_scored": 14,
+          "volume_dates": 7,
+          "entry_brier": 0.017279505152088266,
+          "date_entry_brier": 0.018249876710082855,
+          "race_brier": 0.0009216481035797087,
+          "date_race_brier": 0.0006680281681057734,
+          "beat_brier": 0.004034101809927254,
+          "date_beat_brier": 0.004610706230839233,
+          "mae": 551002.7042384119,
+          "date_mae": 478643.7684354251,
+          "coverage80": 0.7857142857142857,
+          "date_coverage80": 0.8333333333333333
+        }
+      }
+    }
+  },
+  "debut-fit": {
+    "within_album_log_sigma": 0.22797003404925215,
+    "album_calibration_tracks": 47,
+    "log": {
+      "train": 886,
+      "calibration_fridays": 142,
+      "bias": -0.05586742212652285,
+      "calibration_dates": 25,
+      "constant_ratio": 1.4951308838412274,
+      "log_error_quantiles": [
+        -0.3880150194364654,
+        0.0,
+        0.8132509969173471
+      ],
+      "entry": {
+        "groups": 602,
+        "hits": 14,
+        "album_groups": 7,
+        "dates": 8,
+        "coefficients": [
+          0.9808869149858656,
+          0.6528245583567795,
+          2.059110694522534,
+          0.6370595049793607
+        ],
+        "intercept": -1.0706997214915133
+      }
+    },
+    "raw": {
+      "train": 886,
+      "calibration_fridays": 142,
+      "bias": -0.052293643555041736,
+      "calibration_dates": 25,
+      "constant_ratio": 1.4951308838412274,
+      "log_error_quantiles": [
+        -0.39437496581192943,
+        0.0,
+        0.8029858257375828
+      ],
+      "entry": {
+        "groups": 602,
+        "hits": 14,
+        "album_groups": 7,
+        "dates": 8,
+        "coefficients": [
+          0.9732045119120913,
+          0.6494497105789485,
+          2.0679474241811424,
+          0.641013953162279
+        ],
+        "intercept": -1.1017924811114164
+      }
+    }
+  },
+  "replay": {
+    "main": {
+      "all": {
+        "debut_only": {
+          "contracts": 147,
+          "dates": 24,
+          "yes": 18,
+          "zero_bids": 103,
+          "brier": 0.04798670031697382,
+          "date_brier": 0.08429356726635412,
+          "market_brier": 0.020572448979591835,
+          "market_date_brier": 0.034110069444444446,
+          "improvement_vs_prior": 0.005426822935365707,
+          "improvement_vs_market": -0.05018349782190968,
+          "trades": 13,
+          "wins": 1,
+          "spend": 2.48,
+          "net_profit": -1.48
+        },
+        "dynamic_log": {
+          "contracts": 147,
+          "dates": 24,
+          "yes": 18,
+          "zero_bids": 103,
+          "brier": 0.05156415381803832,
+          "date_brier": 0.08972039020171983,
+          "market_brier": 0.020572448979591835,
+          "market_date_brier": 0.034110069444444446,
+          "improvement_vs_prior": 0.0,
+          "improvement_vs_market": -0.05561032075727539,
+          "trades": 13,
+          "wins": 1,
+          "spend": 2.48,
+          "net_profit": -1.48
+        },
+        "existing_only": {
+          "contracts": 147,
+          "dates": 24,
+          "yes": 18,
+          "zero_bids": 103,
+          "brier": 0.030742820809200676,
+          "date_brier": 0.05326573789568134,
+          "market_brier": 0.020572448979591835,
+          "market_date_brier": 0.034110069444444446,
+          "improvement_vs_prior": 0.036454652306038476,
+          "improvement_vs_market": -0.0191556684512369,
+          "trades": 12,
+          "wins": 2,
+          "spend": 1.74,
+          "net_profit": 0.26
+        },
+        "hybrid": {
+          "contracts": 147,
+          "dates": 24,
+          "yes": 18,
+          "zero_bids": 103,
+          "brier": 0.034936457121207125,
+          "date_brier": 0.06283714086570442,
+          "market_brier": 0.020572448979591835,
+          "market_date_brier": 0.034110069444444446,
+          "improvement_vs_prior": 0.026883249336015394,
+          "improvement_vs_market": -0.028727071421259992,
+          "trades": 12,
+          "wins": 1,
+          "spend": 1.81,
+          "net_profit": -0.81
+        },
+        "persistence": {
+          "contracts": 147,
+          "dates": 24,
+          "yes": 18,
+          "zero_bids": 103,
+          "brier": 0.08163265306122448,
+          "date_brier": 0.14384920634920637,
+          "market_brier": 0.020572448979591835,
+          "market_date_brier": 0.034110069444444446,
+          "improvement_vs_prior": -0.05412881614748652,
+          "improvement_vs_market": -0.10973913690476189,
+          "trades": 15,
+          "wins": 9,
+          "spend": 10.25,
+          "net_profit": -1.25
+        },
+        "volume": {
+          "contracts": 147,
+          "dates": 24,
+          "yes": 18,
+          "zero_bids": 103,
+          "brier": 0.026876745010215537,
+          "date_brier": 0.04734386538694375,
+          "market_brier": 0.020572448979591835,
+          "market_date_brier": 0.034110069444444446,
+          "improvement_vs_prior": 0.04237652481477607,
+          "improvement_vs_market": -0.013233795942499307,
+          "trades": 11,
+          "wins": 2,
+          "spend": 1.71,
+          "net_profit": 0.29
+        },
+        "volume_raw": {
+          "contracts": 147,
+          "dates": 24,
+          "yes": 18,
+          "zero_bids": 103,
+          "brier": 0.026796100324640464,
+          "date_brier": 0.04722056181716694,
+          "market_brier": 0.020572448979591835,
+          "market_date_brier": 0.034110069444444446,
+          "improvement_vs_prior": 0.042499828384552886,
+          "improvement_vs_market": -0.013110492372722493,
+          "trades": 11,
+          "wins": 2,
+          "spend": 1.71,
+          "net_profit": 0.29
+        }
+      },
+      "positive_bid": {
+        "debut_only": {
+          "contracts": 44,
+          "dates": 18,
+          "yes": 18,
+          "zero_bids": 0,
+          "brier": 0.15982882336949472,
+          "date_brier": 0.15550526652289037,
+          "market_brier": 0.06636761363636363,
+          "market_date_brier": 0.06403946759259259,
+          "improvement_vs_prior": 0.014163756531370737,
+          "improvement_vs_market": -0.09146579893029781,
+          "trades": 10,
+          "wins": 1,
+          "spend": 2.41,
+          "net_profit": -1.41
+        },
+        "dynamic_log": {
+          "contracts": 44,
+          "dates": 18,
+          "yes": 18,
+          "zero_bids": 0,
+          "brier": 0.1714173514406162,
+          "date_brier": 0.16966902305426113,
+          "market_brier": 0.06636761363636363,
+          "market_date_brier": 0.06403946759259259,
+          "improvement_vs_prior": 0.0,
+          "improvement_vs_market": -0.10562955546166855,
+          "trades": 10,
+          "wins": 1,
+          "spend": 2.41,
+          "net_profit": -1.41
+        },
+        "existing_only": {
+          "contracts": 44,
+          "dates": 18,
+          "yes": 18,
+          "zero_bids": 0,
+          "brier": 0.10111514205490094,
+          "date_brier": 0.10791969558248009,
+          "market_brier": 0.06636761363636363,
+          "market_date_brier": 0.06403946759259259,
+          "improvement_vs_prior": 0.061749327471781044,
+          "improvement_vs_market": -0.043880227989887506,
+          "trades": 9,
+          "wins": 2,
+          "spend": 1.54,
+          "net_profit": 0.46
+        },
+        "hybrid": {
+          "contracts": 44,
+          "dates": 18,
+          "yes": 18,
+          "zero_bids": 0,
+          "brier": 0.11588932075873831,
+          "date_brier": 0.11965349050869103,
+          "market_brier": 0.06636761363636363,
+          "market_date_brier": 0.06403946759259259,
+          "improvement_vs_prior": 0.05001553254557008,
+          "improvement_vs_market": -0.05561402291609845,
+          "trades": 10,
+          "wins": 1,
+          "spend": 1.68,
+          "net_profit": -0.68
+        },
+        "persistence": {
+          "contracts": 44,
+          "dates": 18,
+          "yes": 18,
+          "zero_bids": 0,
+          "brier": 0.2727272727272727,
+          "date_brier": 0.2685185185185185,
+          "market_brier": 0.06636761363636363,
+          "market_date_brier": 0.06403946759259259,
+          "improvement_vs_prior": -0.0988494954642574,
+          "improvement_vs_market": -0.20447905092592594,
+          "trades": 15,
+          "wins": 9,
+          "spend": 10.25,
+          "net_profit": -1.25
+        },
+        "volume": {
+          "contracts": 44,
+          "dates": 18,
+          "yes": 18,
+          "zero_bids": 0,
+          "brier": 0.0883600289577071,
+          "date_brier": 0.09233011290813208,
+          "market_brier": 0.06636761363636363,
+          "market_date_brier": 0.06403946759259259,
+          "improvement_vs_prior": 0.07733891014612905,
+          "improvement_vs_market": -0.028290645315539487,
+          "trades": 9,
+          "wins": 2,
+          "spend": 1.54,
+          "net_profit": 0.46
+        },
+        "volume_raw": {
+          "contracts": 44,
+          "dates": 18,
+          "yes": 18,
+          "zero_bids": 0,
+          "brier": 0.08809188939317271,
+          "date_brier": 0.09200238677370114,
+          "market_brier": 0.06636761363636363,
+          "market_date_brier": 0.06403946759259259,
+          "improvement_vs_prior": 0.07766663628055999,
+          "improvement_vs_market": -0.027962919181108548,
+          "trades": 9,
+          "wins": 2,
+          "spend": 1.54,
+          "net_profit": 0.46
+        }
+      }
+    }
+  }
+}

@@ -41,6 +41,65 @@ choose a different directory for another training run.
 `python -m astra` and `python Astra.py` expose the same commands. Run
 `astra --help` or `astra backtest --help` for options.
 
+## Research: calibrated probabilities and market replay
+
+Astra 0.3 adds a separate research layer for next-day track leadership and
+multi-day artist leadership contracts. It preserves the original model and
+tests the exact logarithmic velocity and phase/Fourier features in predeclared
+ablations against persistence, rank, linear momentum and seasonality. The
+linear and XGBoost families are calibrated on a separate period, selected by
+validation log loss, then evaluated on later test targets.
+
+```sh
+astra ablation --data examples/synthetic_chart.csv --market synthetic-demo --data-kind synthetic --train-through 2025-01-20 --calibration-through 2025-02-01 --validation-through 2025-02-12 --test-through 2025-03-01 --output outputs/ablation-demo
+astra forecast-probabilities --data examples/synthetic_chart.csv --model outputs/ablation-demo/model --output outputs/probability-demo.csv
+python examples/generate_paper_demo.py --output outputs/fake-quotes.csv
+astra paper-trade --forecasts outputs/ablation-demo/test-forecasts.csv --quotes outputs/fake-quotes.csv --output outputs/paper-demo
+```
+
+The demo charts and quote generator are **invented**; their profit/loss metrics
+are arithmetic checks, not demonstrated market returns. Read the
+[research protocol and exploratory results](docs/RESEARCH_PROTOCOL.md) and
+[contract mapping / offline replay requirements](docs/MARKET_REPLAY.md).
+Real charts, timestamped historical market quotes, and reviewed settlement
+rules are required before measuring any actual trading advantage. No order
+execution or account credentials are supported.
+
+## Benchmark before choosing a model
+
+Astra 0.2 introduces seven predeclared candidates: persistence, two relative-stream
+momentum rules, the original XGBoost pipeline, and three turnover-aware
+market-feature XGBoost forecasts with different degrees of shrinkage toward
+today's rank. The objective is minimum validation censored rank error; ties favor
+the earlier candidate, with persistence first. Only the winner, the fixed legacy
+XGBoost comparator, and persistence are evaluated on the later test interval.
+
+```sh
+astra benchmark --data examples/synthetic_chart.csv --train-through 2025-01-25 --validation-through 2025-02-10 --test-through 2025-03-01 --output outputs/benchmark-demo
+astra predict --data examples/synthetic_chart.csv --model outputs/benchmark-demo/model --output outputs/benchmark-forecast.csv
+```
+
+The three cutoff dates are **target-date boundaries**. Forecast targets in the
+test set are strictly after the validation cutoff. The model is not refitted on
+validation/test outcomes. A run creates `benchmark.json` (candidate validation
+scores, selected configuration, test metrics, and provenance), `test.csv`
+(paired daily test scores), and `model/` (the selected forecast artifact).
+Persistence and momentum do not require fitted weights, but their artifacts
+still record the historical snapshot and selection cutoff. Do not choose a
+configuration using its test score or repeatedly tune against the same test set.
+
+The new market profile uses chart-relative stream shares, neighboring stream
+gaps, current rank, observed tenure, streaks, calendar-day velocity, volatility
+and weekday features. Departures are included in training with tomorrow's
+observed chart depth plus one as a **censoring boundary**, not their exact rank.
+The ordered assignment ranks candidates by forecast score, with current rank
+breaking ties. Direct training using `--config examples/market.json` opts in to
+this method; the default training config and v1 artifacts retain legacy behavior.
+
+See [the benchmark demonstration](docs/BENCHMARK.md) for the observed synthetic
+results and the next real-data experiment. The public demo is invented and
+cannot establish real-world accuracy.
+
 ## Components
 
 | Module | Responsibility |
@@ -51,8 +110,10 @@ choose a different directory for another training run.
 | `models.py` | Bounded training, optional neural model, artifact persistence |
 | `ranking.py` | Unique predicted rank assignment |
 | `evaluation.py` | Predictions and forward evaluation against persistence |
-| `tuning.py` | Candidate retraining on a separate validation interval |
+| `tuning.py`, `benchmark.py` | Candidate retraining, validation selection and separate test |
 | `reporting.py` | CSV and optional Word output |
+| `probability.py` | Calibrated probabilistic forecasting, fixed signal ablations, test scores |
+| `paper.py`, `kalshi.py` | Offline paper replay, public read-only candle archives |
 | `cli.py`, `gui.py` | Command-line and optional desktop interfaces |
 
 Importing these modules does not connect to a database, train a model, prompt for
@@ -156,9 +217,9 @@ Forecasts deliberately omit the old uncalibrated “confidence” percentages.
   chart depth plus one as an explicit boundary penalty. It is **not** exact
   out-of-chart rank error. Spearman correlation is separately labeled as applying
   only to tracks observed on both days.
-- The regression is still trained on surviving consecutive-day pairs, clips
-  target changes to ±10, and cannot nominate unseen new entries. These are
-  substantive modeling limits, not fixed by cleaner evaluation.
+- The legacy regression is trained on surviving consecutive-day pairs and clips
+  target changes to ±10. The opt-in market regression includes censored exits
+  and does not clip changes. Neither can nominate unseen new entries.
 - Reported historical results are exploratory reanalysis, not a prospective
   experiment. Automated tests establish software behavior, not scientific validity.
 

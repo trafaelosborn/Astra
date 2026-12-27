@@ -1,0 +1,13 @@
+target,artist,split,tracks,album_mass,best_release,top_ties,winner_prob,worst_tied_rank
+2025-04-04,Djo,equal,12,0.001358749432485863,All The Way (feat. Bailey Zimmerman),1,,
+2025-04-04,Djo,order,12,0.0013587494324858631,All The Way (feat. Bailey Zimmerman),1,,
+2025-04-04,Djo,guest,12,0.001358749432485863,All The Way (feat. Bailey Zimmerman),1,,
+2025-04-04,Djo,both,12,0.0013587494324858631,All The Way (feat. Bailey Zimmerman),1,,
+2025-05-16,Morgan Wallen,equal,29,0.12362139690848518,Kiss Her In Front Of You,29,0.004262806789947764,29.0
+2025-05-16,Morgan Wallen,order,29,0.12362139690848518,I Got Better,1,0.007880669974180162,2.0
+2025-05-16,Morgan Wallen,guest,29,0.12362139690848521,What I Want,1,0.009392035208989315,1.0
+2025-05-16,Morgan Wallen,both,29,0.12362139690848517,What I Want,1,0.01683303398091347,1.0
+2025-05-30,Miley Cyrus,equal,11,0.0036867098433409767,Owa Owa,1,,
+2025-05-30,Miley Cyrus,order,11,0.0036867098433409767,Owa Owa,1,,
+2025-05-30,Miley Cyrus,guest,11,0.0036867098433409767,Owa Owa,1,,
+2025-05-30,Miley Cyrus,both,11,0.0036867098433409767,Owa Owa,1,,

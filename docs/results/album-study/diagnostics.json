@@ -1,0 +1,86 @@
+{
+  "h1": {
+    "dates": 10,
+    "better": 5,
+    "worse": 5,
+    "mean_new_minus_old": -0.04284229052719291,
+    "without_two_wallen_dates": 0.0015857609455334817,
+    "without_april_18": -0.018084893510121356,
+    "largest_gain_date": "2025-04-18",
+    "largest_loss_date": "2025-07-04",
+    "named_persistence_hits": 186,
+    "named_dynamic_hits": 185,
+    "named_argmax_changes_vs_singles": 0,
+    "unique_best_weekly_picks": {
+      "albums": 6,
+      "albums_equal": 5,
+      "attention_log": 8,
+      "debut": 8,
+      "dynamic_flat": 8,
+      "dynamic_log": 9,
+      "dynamic_raw": 8,
+      "fixed_log": 9,
+      "fixed_raw": 8,
+      "singles": 5
+    },
+    "market": {
+      "market": {
+        "dates": 24,
+        "better": 1,
+        "worse": 1,
+        "mean_new_minus_old": -0.002436101341104769,
+        "without_two_wallen_dates": 0.00012473520215798984,
+        "without_april_18": 0.00012473520215798984,
+        "new_titles_on_quote_sheet": 1,
+        "changed_trade_sets": 0
+      }
+    }
+  },
+  "h2": {
+    "dates": 10,
+    "better": 5,
+    "worse": 5,
+    "mean_new_minus_old": -0.022547821302151584,
+    "without_two_wallen_dates": 0.01318507344734511,
+    "without_april_18": 0.004382788691279959,
+    "largest_gain_date": "2025-04-18",
+    "largest_loss_date": "2025-06-06",
+    "named_persistence_hits": 169,
+    "named_dynamic_hits": 166,
+    "named_argmax_changes_vs_singles": 0,
+    "unique_best_weekly_picks": {
+      "albums": 6,
+      "albums_equal": 5,
+      "attention_log": 8,
+      "debut": 7,
+      "dynamic_flat": 7,
+      "dynamic_log": 8,
+      "dynamic_raw": 7,
+      "fixed_log": 8,
+      "fixed_raw": 7,
+      "singles": 5
+    },
+    "market": {
+      "market": {
+        "dates": 2,
+        "better": 2,
+        "worse": 0,
+        "mean_new_minus_old": -0.032503821936223615,
+        "without_two_wallen_dates": null,
+        "without_april_18": -0.0028617916639846995,
+        "new_titles_on_quote_sheet": 1,
+        "changed_trade_sets": 0
+      },
+      "late": {
+        "dates": 2,
+        "better": 2,
+        "worse": 0,
+        "mean_new_minus_old": -0.025380727675880493,
+        "without_two_wallen_dates": null,
+        "without_april_18": -0.0010562035594299203,
+        "new_titles_on_quote_sheet": 2,
+        "changed_trade_sets": 0
+      }
+    }
+  }
+}

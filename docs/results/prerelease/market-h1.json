@@ -1,0 +1,111 @@
+{
+  "horizon": 1,
+  "tasks": 2,
+  "new_matches": 1,
+  "matched_contracts": 147,
+  "dates": 24,
+  "yes": 18,
+  "market_mid_brier": 0.020572448979591842,
+  "market_date_brier": 0.034110069444444446,
+  "metrics": {
+    "no_release_information": {
+      "brier": 0.0536499307974265,
+      "date_brier": 0.09288435172589098
+    },
+    "prerelease:artist": {
+      "brier": 0.05317459353501581,
+      "date_brier": 0.09215649154282458
+    },
+    "prerelease:uniform": {
+      "brier": 0.05363056258784316,
+      "date_brier": 0.09285469415496646
+    }
+  },
+  "paper_replay": {
+    "mode": "offline_paper_only",
+    "data_kind": [
+      "observed"
+    ],
+    "quote_sources": [
+      "candle_close"
+    ],
+    "indicative_fills": true,
+    "initial_cash": 100.0,
+    "max_cost_per_market": 1.0,
+    "max_open_cost": 10.0,
+    "min_edge": 0.02,
+    "unmatched_quotes": 0,
+    "models": [
+      {
+        "model": "no_release_information",
+        "matched_quotes": 147,
+        "matched_markets": 147,
+        "trades": 13,
+        "wins": 1,
+        "spend": 2.48,
+        "net_profit": -1.48,
+        "ending_cash": 98.52,
+        "roi_on_spend": -0.5967741935483871,
+        "max_open_cost": 0.92,
+        "realized_equity_max_drawdown": 1.48,
+        "model_brier_first_quote": 0.05364993079742649,
+        "market_mid_brier_first_quote": 0.020572448979591842,
+        "low_price_trades": 8,
+        "low_price_wins": 0,
+        "low_price_net_profit": -0.38,
+        "skipped": {
+          "already_entered": 0,
+          "insufficient_budget_or_depth": 0,
+          "edge_below_threshold": 134
+        }
+      },
+      {
+        "model": "prerelease:artist",
+        "matched_quotes": 147,
+        "matched_markets": 147,
+        "trades": 13,
+        "wins": 1,
+        "spend": 2.48,
+        "net_profit": -1.48,
+        "ending_cash": 98.52,
+        "roi_on_spend": -0.5967741935483871,
+        "max_open_cost": 0.92,
+        "realized_equity_max_drawdown": 1.48,
+        "model_brier_first_quote": 0.0531745935350158,
+        "market_mid_brier_first_quote": 0.020572448979591842,
+        "low_price_trades": 8,
+        "low_price_wins": 0,
+        "low_price_net_profit": -0.38,
+        "skipped": {
+          "already_entered": 0,
+          "insufficient_budget_or_depth": 0,
+          "edge_below_threshold": 134
+        }
+      },
+      {
+        "model": "prerelease:uniform",
+        "matched_quotes": 147,
+        "matched_markets": 147,
+        "trades": 13,
+        "wins": 1,
+        "spend": 2.48,
+        "net_profit": -1.48,
+        "ending_cash": 98.52,
+        "roi_on_spend": -0.5967741935483871,
+        "max_open_cost": 0.92,
+        "realized_equity_max_drawdown": 1.48,
+        "model_brier_first_quote": 0.053630562587843156,
+        "market_mid_brier_first_quote": 0.020572448979591842,
+        "low_price_trades": 8,
+        "low_price_wins": 0,
+        "low_price_net_profit": -0.38,
+        "skipped": {
+          "already_entered": 0,
+          "insufficient_budget_or_depth": 0,
+          "edge_below_threshold": 134
+        }
+      }
+    ]
+  },
+  "warning": "Retrospective, indicative candles without depth; fees assumed; no orders."
+}

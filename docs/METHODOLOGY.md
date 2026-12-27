@@ -3,12 +3,14 @@
 ## Prediction question
 
 Given one complete market chart through day t, nominate the top K tracks for
-day t+1 from the tracks observed on t. The target for training is
+day t+1 from the tracks observed on t. The legacy target for training is
 `clip(rank[t+1] - rank[t], -10, 10)` for tracks present on consecutive calendar
-days. This conditions the regression on chart survival. An explicit entry/exit
-model and a larger candidate universe would be necessary to remove that limitation.
+days. This conditions the regression on chart survival. The market candidate instead labels all tracks on origins whose next calendar
+day is observed, assigning departures the censoring boundary N+1. Its target
+is an unclipped rank change. A larger candidate universe is still needed to
+nominate newcomers and exact out-of-chart ranks remain unknown.
 
-Features preserve the prototype's eleven inputs: trailing mean rank, observed
+Legacy features preserve the prototype's eleven inputs: trailing mean rank, observed
 peak rank, observed chart appearances, streams, weighted rank velocity, elapsed
 days since first observation, phase-dependent stream-change weight, rank-change
 ratio, stream delta, dominant non-DC FFT amplitude, and non-DC FFT energy.
@@ -24,6 +26,15 @@ comparison should test contiguous-window eligibility or explicit missingness.
 Feature choices are experimental; this release does not establish that the
 signal features improve on basic rank/stream features.
 
+The market profile uses current rank, depth, log stream share (with one
+pseudocount per track), neighboring/leader log-stream gaps, observed tenure and
+peak, contiguous-chart streak, one-day and up-to-three-day mean rank and log-share
+changes, trailing seven-day log-share standard deviation, and cyclical weekday.
+A gap breaks the contiguous streak. Momentum orders by today's log share plus
+a fixed multiple of recent per-day log-share change; it assumes no future
+streams. The learned market forecast estimates censored rank change and can
+shrink it toward zero before ranking. These are hypotheses, not accuracy claims.
+
 ## Temporal protocol
 
 1. Choose training, validation (if any), and later test periods before comparing
@@ -33,7 +44,8 @@ signal features improve on basic rank/stream features.
    scalers on those labeled rows only, then train the requested model.
 4. Freeze the model. For each evaluation origin t, use features through t and
    score the next day's complete chart. No rolling retraining is performed.
-5. Apply the same candidate universe, assignment rule, and metrics to persistence.
+5. Apply the same candidate universe and metrics to persistence. Persistence is
+   already a unique rank ordering; model candidates may use different assignment rules.
 
 The cutoff is the last date whose observations may be known. A model trained
 through January 31 can forecast February 1, using January 31 as its first test
@@ -54,7 +66,8 @@ Add the predicted delta to today's rank. The Hungarian algorithm minimizes the
 sum of absolute differences between those provisional ranks and slots 1…K,
 assigning each selected track to exactly one slot. This preserves the prototype's
 assignment objective; ties are not evidence of meaningful distinctions between
-tracks. A simpler ordering rule is a useful future comparison.
+tracks. The market candidates use direct ascending score ordering, resolving
+ties by current rank. The assignment method is part of the saved configuration.
 
 Metrics are computed per date, then averaged with equal weight per evaluated day:
 
@@ -86,7 +99,10 @@ estimates appropriate to dependence, and preferably a prospective forecast log.
 Saved artifacts include full configuration, library versions, training row count,
 training/label cutoffs, training-data SHA-256, feature order, native XGBoost JSON,
 JSON scaler parameters, and an optional Keras model. Evaluation includes date-level
-metrics, skipped dates, configuration-selection cutoff, and an input fingerprint.
+metrics, skipped dates, configuration-selection cutoff, and an input fingerprint. New tuned artifacts
+also fingerprint the full selection history and reject revised selection data.
+Version-2 artifacts support multiple feature schemas and unfitted baselines;
+version-1 legacy artifacts remain loadable.
 The existing prototype's pickle artifacts are not imported.
 
 Fixed seeds aid reproducibility but do not guarantee bit-identical results across

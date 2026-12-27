@@ -1,0 +1,87 @@
+{
+  "train_candidates": 517,
+  "train_weeks": 7,
+  "train_top20": 2,
+  "training_unknown_dates": 1,
+  "training_covered": 0,
+  "validation_candidates": 1214,
+  "validation_weeks": 13,
+  "validation_proxy": {
+    "uniform": {
+      "days": 10,
+      "nll": 4.542116190369256,
+      "top1": 0,
+      "mrr": 0.0345125677783101
+    },
+    "artist": {
+      "days": 10,
+      "nll": 2.961489526172671,
+      "top1": 1,
+      "mrr": 0.33484126984126983
+    },
+    "proxy": {
+      "days": 10,
+      "nll": 3.367581921385564,
+      "top1": 3,
+      "mrr": 0.4172161172161172
+    }
+  },
+  "selected": "artist",
+  "allocated_other_fraction": 0.3333333333333333,
+  "horizon": 2,
+  "strict_catalog_candidates": 2509,
+  "test_candidates": 778,
+  "test_weeks": 10,
+  "test_proxy": {
+    "uniform": {
+      "days": 8,
+      "nll": 4.347439853547601,
+      "top1": 0,
+      "mrr": 0.03740248332118788
+    },
+    "artist": {
+      "days": 8,
+      "nll": 1.0474987274245169,
+      "top1": 5,
+      "mrr": 0.7916666666666666
+    },
+    "proxy": {
+      "days": 8,
+      "nll": 2.5550806810345854,
+      "top1": 2,
+      "mrr": 0.4595238095238095
+    }
+  },
+  "forecasts": {
+    "uniform": {
+      "days": 224,
+      "nll": 0.8689015801688053,
+      "accuracy": 0.7455357142857143,
+      "named_release_argmax_hits": 0,
+      "new_winners_covered": 2,
+      "other_argmax_hits": 1,
+      "covered_release_top1": 0,
+      "covered_release_top3": 0
+    },
+    "artist": {
+      "days": 224,
+      "nll": 0.8376581790397709,
+      "accuracy": 0.7455357142857143,
+      "named_release_argmax_hits": 0,
+      "new_winners_covered": 2,
+      "other_argmax_hits": 1,
+      "covered_release_top1": 1,
+      "covered_release_top3": 2
+    },
+    "proxy": {
+      "days": 224,
+      "nll": 0.8490186766892719,
+      "accuracy": 0.7455357142857143,
+      "named_release_argmax_hits": 0,
+      "new_winners_covered": 2,
+      "other_argmax_hits": 1,
+      "covered_release_top1": 0,
+      "covered_release_top3": 1
+    }
+  }
+}

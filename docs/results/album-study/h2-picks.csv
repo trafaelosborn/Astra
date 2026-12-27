@@ -1,0 +1,31 @@
+target,model,listed,charted,pick,artist,pick_probability,second,second_probability,chart_rank,best_name,best_chart_rank,correct
+2025-03-14,dynamic_log,46,3,The Giver,Chappell Roan,0.0035050490831146,Mortal Kombat,0.0014787884171301,4,The Giver,4.0,True
+2025-03-14,dynamic_raw,46,3,The Giver,Chappell Roan,0.0032936974341406,Mortal Kombat,0.0014973616084482,4,The Giver,4.0,True
+2025-03-14,singles,46,3,The Giver,Chappell Roan,0.0636065148092219,Dark Thoughts,0.0102062772195921,4,The Giver,4.0,True
+2025-03-21,dynamic_log,61,1,Mona Lisa,j-hope,0.001794789240925,TE CANTO BAJITO,0.0015343734538853,86,Mona Lisa,86.0,True
+2025-03-21,dynamic_raw,61,1,Mona Lisa,j-hope,0.0017009571056881,TE CANTO BAJITO,0.0015506772394195,86,Mona Lisa,86.0,True
+2025-03-21,singles,61,1,Mona Lisa,j-hope,0.0324890772555063,You or Nobody,0.0251520185998394,86,Mona Lisa,86.0,True
+2025-04-04,dynamic_log,88,3,All The Way (feat. Bailey Zimmerman),BigXthaPlug,0.0022353997619148,The Last Time,0.0017819300647557,2,All The Way (feat. Bailey Zimmerman),2.0,True
+2025-04-04,dynamic_raw,88,3,All The Way (feat. Bailey Zimmerman),BigXthaPlug,0.0024623515332427,The Last Time,0.0018104511072752,2,All The Way (feat. Bailey Zimmerman),2.0,True
+2025-04-04,singles,88,3,Gratitude (feat. Dody6 & X4),FatJahk TheGrimeyLoxc,0.030725507415741,All The Way (feat. Bailey Zimmerman),0.029906960990036,0,All The Way (feat. Bailey Zimmerman),2.0,False
+2025-04-18,dynamic_log,93,4,I Ain’t Comin’ Back (feat. Post Malone),Morgan Wallen,0.1359935969819865,Abracadabra (Gesaffelstein Remix),0.0152233851941531,1,I Ain’t Comin’ Back (feat. Post Malone),1.0,True
+2025-04-18,dynamic_raw,93,4,I Ain’t Comin’ Back (feat. Post Malone),Morgan Wallen,0.1509144879341583,Abracadabra (Gesaffelstein Remix),0.0146182909657653,1,I Ain’t Comin’ Back (feat. Post Malone),1.0,True
+2025-04-18,singles,93,4,Abracadabra (Gesaffelstein Remix),Lady Gaga,0.0430904928707837,I Ain’t Comin’ Back (feat. Post Malone),0.0321461347820583,0,I Ain’t Comin’ Back (feat. Post Malone),1.0,False
+2025-05-16,dynamic_log,124,30,What I Want,"Morgan Wallen, Tate McRae",0.0168330339809141,I Got Better,0.010017121613491,1,What I Want,1.0,True
+2025-05-16,dynamic_raw,124,30,What I Want,"Morgan Wallen, Tate McRae",0.0175416130733433,I Got Better,0.0105920223993164,1,What I Want,1.0,True
+2025-05-16,singles,124,30,Game Time,AzChike,0.0479172125977331,Friend of Mine,0.0279765351028112,0,What I Want,1.0,False
+2025-05-23,dynamic_log,85,1,Bloodline (feat. Jelly Roll),Alex Warren,0.0067092837303459,How U Doing (feat. Lil Uzi Vert),0.0032733740837245,9,Bloodline (feat. Jelly Roll),9.0,True
+2025-05-23,dynamic_raw,85,1,Bloodline (feat. Jelly Roll),Alex Warren,0.006417168930523,How U Doing (feat. Lil Uzi Vert),0.0031589949625965,9,Bloodline (feat. Jelly Roll),9.0,True
+2025-05-23,singles,85,1,Big Men (feat. Future X & Bud Cinco),Fuego Base & Flexx Beats,0.0228630419863827,How U Doing (feat. Lil Uzi Vert),0.01765242979475,0,Bloodline (feat. Jelly Roll),9.0,False
+2025-05-30,dynamic_log,109,2,Owa Owa,Lil Tecca,0.0033233499115642,Cops & Robbers,0.0030509798194843,3,Owa Owa,3.0,True
+2025-05-30,dynamic_raw,109,2,Cops & Robbers,Skepta & Sammy Virji,0.0032053342750947,Owa Owa,0.0031781682499086,0,Owa Owa,3.0,False
+2025-05-30,singles,109,2,Owa Owa,Lil Tecca,0.0451727010183394,Cops & Robbers,0.0337258304005859,3,Owa Owa,3.0,True
+2025-06-06,dynamic_log,106,2,Manchild,Sabrina Carpenter,0.0162640768790724,Typa,0.0054695398565701,1,Manchild,1.0,True
+2025-06-06,dynamic_raw,106,2,Manchild,Sabrina Carpenter,0.0157145500277929,Typa,0.005251266200629,1,Manchild,1.0,True
+2025-06-06,singles,106,2,Manchild,Sabrina Carpenter,0.0634477649541921,OMG!,0.0193464188850005,1,Manchild,1.0,True
+2025-07-04,dynamic_log,53,0,Tree (feat. Lil Wayne & Smino),Chance the Rapper,0.0021368616163676,PRAY4DAGANG,0.001874534823667,0,,,False
+2025-07-04,dynamic_raw,53,0,Tree (feat. Lil Wayne & Smino),Chance the Rapper,0.0021098643445171,PRAY4DAGANG,0.0017837623320846,0,,,False
+2025-07-04,singles,53,0,Tree (feat. Lil Wayne & Smino),Chance the Rapper,0.1532530804570857,PRAY4DAGANG,0.0113895366242091,0,,,False
+2025-08-01,dynamic_log,65,2,Junior’s Law,Skepta,0.0025494711493729,Is It a Crime,0.0024998188778313,0,Is It a Crime,84.0,False
+2025-08-01,dynamic_raw,65,2,Junior’s Law,Skepta,0.0026338112222667,Is It a Crime,0.0025689006218563,0,Is It a Crime,84.0,False
+2025-08-01,singles,65,2,Is It a Crime,Mariah the Scientist & Kali Uchis,0.0229344696973807,"See the World (feat. Big Sean, 2 Chainz & BossMan Dlow)",0.0115335004334329,84,Is It a Crime,84.0,True

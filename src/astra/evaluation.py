@@ -16,11 +16,16 @@ def _require_training_history(raw, bundle):
             "Input must include the unchanged training history; append new days or retrain"
         )
 
+    if "selection_data_sha256" in bundle.metadata:
+        selection = raw[raw["date"] <= pd.Timestamp(bundle.metadata["selection_through"])]
+        if chart_fingerprint(selection) != bundle.metadata["selection_data_sha256"]:
+            raise ValueError("Input must include the unchanged configuration-selection history")
 
-def score_day(today, tomorrow, predicted_ranks, top_k=5):
+
+def score_day(today, tomorrow, predicted_ranks, top_k=5, method="hungarian"):
     if len(predicted_ranks) != len(today):
         raise ValueError("One predicted rank is required for each current track")
-    assignment = assign_ranks(predicted_ranks, top_k)
+    assignment = assign_ranks(predicted_ranks, top_k, method, today["rank"].to_numpy())
     if tomorrow.empty:
         raise ValueError("Cannot score without a next-day chart")
     k = min(top_k, len(tomorrow))
@@ -65,7 +70,9 @@ def predict_next_day(frame, bundle, top_k=5, as_of=None):
     today = features[features["date"] == origin].reset_index(drop=True)
     delta = bundle.predict_delta(today)
     predicted_ranks = today["rank"].to_numpy() + delta
-    assignment = assign_ranks(predicted_ranks, top_k)
+    assignment = assign_ranks(
+        predicted_ranks, top_k, bundle.config.model.assignment, today["rank"].to_numpy()
+    )
     rows = []
     for slot, index in sorted(assignment.items()):
         row = today.iloc[index]
@@ -107,11 +114,14 @@ def backtest(frame, bundle, start, end=None, top_k=5):
         persistence = today["rank"].to_numpy(dtype=float)
         model_ranks = persistence + bundle.predict_delta(today)
         row = {"date_t": origin.strftime("%Y-%m-%d"), "target_date": target.strftime("%Y-%m-%d")}
-        for label, ranks in (("model", model_ranks), ("persist", persistence)):
+        for label, ranks, method in (
+            ("model", model_ranks, bundle.config.model.assignment),
+            ("persist", persistence, "hungarian"),
+        ):
             row.update(
                 {
                     f"{label}_{name}": value
-                    for name, value in score_day(today, tomorrow, ranks, top_k).items()
+                    for name, value in score_day(today, tomorrow, ranks, top_k, method).items()
                 }
             )
         rows.append(row)

@@ -1,0 +1,50 @@
+{
+  "music-upload": {
+    "persistence_prior": {
+      "all_improvement": 0.15851414172856332,
+      "all_ci_low": 0.09604146360295661,
+      "all_ci_high": 0.23837310224477287,
+      "changed_improvement": 1.0305712689274087,
+      "change_ci_low": 0.7447062863639646,
+      "change_ci_high": 1.275951452597223
+    },
+    "previous_evolution": {
+      "all_improvement": 0.044683928919583636,
+      "all_ci_low": -0.015249128686603082,
+      "all_ci_high": 0.1203830546438499,
+      "changed_improvement": 0.5101103897634807,
+      "change_ci_low": 0.15847440625570136,
+      "change_ci_high": 0.8226169620984193
+    },
+    "same_alert_diagnostic": {
+      "dates": 44,
+      "rank2_named_hits": 12,
+      "previous_evolution_named_hits": 11,
+      "transition_actual_named_hits": 9
+    }
+  },
+  "music-2017-21": {
+    "persistence_prior": {
+      "all_improvement": 0.01883157231347605,
+      "all_ci_low": -0.04541070808405585,
+      "all_ci_high": 0.10495255642719413,
+      "changed_improvement": 0.41066052598877306,
+      "change_ci_low": -0.07810475142416413,
+      "change_ci_high": 0.947433745412491
+    },
+    "previous_evolution": {
+      "all_improvement": -0.09103547607574056,
+      "all_ci_low": -0.14737974476790797,
+      "all_ci_high": -0.022231876581711704,
+      "changed_improvement": -0.40983488716324223,
+      "change_ci_low": -0.7586965860139506,
+      "change_ci_high": -0.011049677801389997
+    },
+    "same_alert_diagnostic": {
+      "dates": 42,
+      "rank2_named_hits": 7,
+      "previous_evolution_named_hits": 6,
+      "transition_actual_named_hits": 3
+    }
+  }
+}

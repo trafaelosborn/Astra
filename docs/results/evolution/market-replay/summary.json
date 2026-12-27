@@ -1,0 +1,51 @@
+{
+  "scope": "Repeated exploratory historical sample; same original quotes; not new independent market data.",
+  "quotes": 146,
+  "dates": 24,
+  "positive_contracts": 17,
+  "model": "xgb:phase",
+  "model_brier": 0.058641847076814003,
+  "market_mid_brier": 0.020630479452054797,
+  "equal_date_model_brier": 0.10620836624442058,
+  "equal_date_mid_brier": 0.03401579861111111,
+  "paper_replay": {
+    "mode": "offline_paper_only",
+    "data_kind": [
+      "observed"
+    ],
+    "quote_sources": [
+      "candle_close"
+    ],
+    "indicative_fills": true,
+    "initial_cash": 100.0,
+    "max_cost_per_market": 1.0,
+    "max_open_cost": 10.0,
+    "min_edge": 0.02,
+    "unmatched_quotes": 0,
+    "models": [
+      {
+        "model": "evolution:xgb:phase",
+        "matched_quotes": 146,
+        "matched_markets": 146,
+        "trades": 10,
+        "wins": 2,
+        "spend": 3.63,
+        "net_profit": -1.63,
+        "ending_cash": 98.37,
+        "roi_on_spend": -0.4490358126721763,
+        "max_open_cost": 0.92,
+        "realized_equity_max_drawdown": 1.86,
+        "model_brier_first_quote": 0.058641847076814003,
+        "market_mid_brier_first_quote": 0.020630479452054793,
+        "low_price_trades": 3,
+        "low_price_wins": 0,
+        "low_price_net_profit": -0.16,
+        "skipped": {
+          "already_entered": 0,
+          "insufficient_budget_or_depth": 0,
+          "edge_below_threshold": 136
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,2832 @@
+{
+  "protocol": "fixed_ablation_train_calibrate_validate_test",
+  "selected": "xgb:full_wave",
+  "metadata": {
+    "scope": "artist_any_day",
+    "market": "synthetic-demo",
+    "data_kind": "synthetic",
+    "horizons": [
+      1,
+      3,
+      7
+    ],
+    "hype_cap": 50.0,
+    "train_through": "2025-01-20",
+    "calibration_through": "2025-02-01",
+    "selection_through": "2025-02-12",
+    "selection_data_sha256": "a39500ef512735333b971753d0622c66bff8d866681399f1d7fde2a96781f55e",
+    "credits_sha256": "1bfde18c8710852c95cc7e5e1e265015080dbfa2d0c982e141c5e19bcf59aad5"
+  },
+  "test_through": "2025-03-01",
+  "input_sha256": "3f610411d97a7babbb502b08e8a5af28c1c7d712b20c2b65a34c048c6e6d4e79",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "xgboost": "3.5.0"
+  },
+  "segments": {
+    "train": {
+      "windows": 49,
+      "rows": 588,
+      "positives": 91
+    },
+    "calibration": {
+      "windows": 28,
+      "rows": 336,
+      "positives": 48
+    },
+    "validation": {
+      "windows": 25,
+      "rows": 300,
+      "positives": 46
+    },
+    "test": {
+      "windows": 43,
+      "rows": 516,
+      "positives": 78
+    }
+  },
+  "candidates": [
+    {
+      "model": "baseline:persistence",
+      "features": [],
+      "calibration": {
+        "slope": 1.0338837016538058,
+        "intercept": 0.0003039489228890259
+      },
+      "validation": {
+        "windows": 25,
+        "positives": 46,
+        "log_loss": 0.40336855957424644,
+        "brier": 0.12168823196451801,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 121,
+            "mean_probability": 0.049989793343030435,
+            "observed_frequency": 0.0743801652892562
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 99,
+            "mean_probability": 0.10755174919561043,
+            "observed_frequency": 0.15151515151515152
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 66,
+            "mean_probability": 0.2466945429778856,
+            "observed_frequency": 0.21212121212121213
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 14,
+            "mean_probability": 0.6579522226210782,
+            "observed_frequency": 0.5714285714285714
+          }
+        ]
+      },
+      "test": {
+        "windows": 43,
+        "positives": 78,
+        "log_loss": 0.3340750826363288,
+        "brier": 0.09977179957429849,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 187,
+            "mean_probability": 0.049989793343030435,
+            "observed_frequency": 0.03208556149732621
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 165,
+            "mean_probability": 0.10755174919561043,
+            "observed_frequency": 0.09090909090909091
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 138,
+            "mean_probability": 0.23751826933147757,
+            "observed_frequency": 0.2826086956521739
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 26,
+            "mean_probability": 0.6606375554793427,
+            "observed_frequency": 0.6923076923076923
+          }
+        ]
+      }
+    },
+    {
+      "model": "linear:rank_only",
+      "features": [
+        "is_other",
+        "is_leader",
+        "log_rank",
+        "rank_fraction",
+        "chart_depth",
+        "horizon_days",
+        "artist_track_count"
+      ],
+      "calibration": {
+        "slope": 1.2381513606366805,
+        "intercept": 0.1625854772217568
+      },
+      "validation": {
+        "windows": 25,
+        "positives": 46,
+        "log_loss": 0.264085614351446,
+        "brier": 0.09105111111850452,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 101,
+            "mean_probability": 0.0030174467677996754,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 75,
+            "mean_probability": 0.022445170186612348,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 25,
+            "mean_probability": 0.0703861540107364,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 25,
+            "mean_probability": 0.1389663053490488,
+            "observed_frequency": 0.32
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 50,
+            "mean_probability": 0.36510414157086596,
+            "observed_frequency": 0.48
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 19,
+            "mean_probability": 0.651894409327938,
+            "observed_frequency": 0.5789473684210527
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 5,
+            "mean_probability": 0.8640255329673814,
+            "observed_frequency": 0.6
+          }
+        ]
+      },
+      "test": {
+        "windows": 43,
+        "positives": 78,
+        "log_loss": 0.2486388738000691,
+        "brier": 0.08271485318950372,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 167,
+            "mean_probability": 0.0031369172683110716,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 129,
+            "mean_probability": 0.02263286900049406,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 43,
+            "mean_probability": 0.07031428709455584,
+            "observed_frequency": 0.046511627906976744
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 43,
+            "mean_probability": 0.13769291946908888,
+            "observed_frequency": 0.18604651162790697
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 86,
+            "mean_probability": 0.3597653657134653,
+            "observed_frequency": 0.4418604651162791
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 37,
+            "mean_probability": 0.6554086835100796,
+            "observed_frequency": 0.6216216216216216
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 11,
+            "mean_probability": 0.8640255329673814,
+            "observed_frequency": 0.6363636363636364
+          }
+        ]
+      }
+    },
+    {
+      "model": "linear:linear_momentum",
+      "features": [
+        "is_other",
+        "is_leader",
+        "log_rank",
+        "rank_fraction",
+        "chart_depth",
+        "log_share",
+        "log_gap_leader",
+        "log_gap_above",
+        "log_gap_below",
+        "share_delta_1",
+        "share_delta_3",
+        "share_volatility_7",
+        "streak",
+        "observed_tenure",
+        "linear_velocity",
+        "horizon_days",
+        "artist_track_count"
+      ],
+      "calibration": {
+        "slope": 1.3207730773331547,
+        "intercept": 1.0587610340264686
+      },
+      "validation": {
+        "windows": 25,
+        "positives": 46,
+        "log_loss": 0.25063879331488764,
+        "brier": 0.08552566300629139,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 165,
+            "mean_probability": 0.0014007695705187436,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 43,
+            "mean_probability": 0.024207455219033766,
+            "observed_frequency": 0.023255813953488372
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 22,
+            "mean_probability": 0.07286314261375128,
+            "observed_frequency": 0.2727272727272727
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 25,
+            "mean_probability": 0.149565433308231,
+            "observed_frequency": 0.36
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 26,
+            "mean_probability": 0.31628804288970586,
+            "observed_frequency": 0.6538461538461539
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 14,
+            "mean_probability": 0.622993079743739,
+            "observed_frequency": 0.6428571428571429
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 5,
+            "mean_probability": 0.877386603498395,
+            "observed_frequency": 0.8
+          }
+        ]
+      },
+      "test": {
+        "windows": 43,
+        "positives": 78,
+        "log_loss": 0.26355377962124793,
+        "brier": 0.08753240341162137,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 318,
+            "mean_probability": 0.0010554844630428454,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 49,
+            "mean_probability": 0.022562453345236995,
+            "observed_frequency": 0.08163265306122448
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 36,
+            "mean_probability": 0.06936510247763066,
+            "observed_frequency": 0.3055555555555556
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 30,
+            "mean_probability": 0.13438521509836537,
+            "observed_frequency": 0.43333333333333335
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 53,
+            "mean_probability": 0.3147248698361402,
+            "observed_frequency": 0.49056603773584906
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 26,
+            "mean_probability": 0.6668106106120923,
+            "observed_frequency": 0.8461538461538461
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 4,
+            "mean_probability": 0.8865724760395661,
+            "observed_frequency": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "model": "linear:log_momentum",
+      "features": [
+        "is_other",
+        "is_leader",
+        "log_rank",
+        "rank_fraction",
+        "chart_depth",
+        "log_share",
+        "log_gap_leader",
+        "log_gap_above",
+        "log_gap_below",
+        "share_delta_1",
+        "share_delta_3",
+        "share_volatility_7",
+        "streak",
+        "observed_tenure",
+        "weighted_velocity",
+        "horizon_days",
+        "artist_track_count"
+      ],
+      "calibration": {
+        "slope": 1.3260129440480868,
+        "intercept": 1.072360542130805
+      },
+      "validation": {
+        "windows": 25,
+        "positives": 46,
+        "log_loss": 0.25189888445403097,
+        "brier": 0.08582648304224769,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 165,
+            "mean_probability": 0.0013294080164631746,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 44,
+            "mean_probability": 0.024046314493167662,
+            "observed_frequency": 0.022727272727272728
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 21,
+            "mean_probability": 0.0725695060764447,
+            "observed_frequency": 0.2857142857142857
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 25,
+            "mean_probability": 0.14643006207873485,
+            "observed_frequency": 0.36
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 27,
+            "mean_probability": 0.3198712546407087,
+            "observed_frequency": 0.6296296296296297
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 13,
+            "mean_probability": 0.6237096572227816,
+            "observed_frequency": 0.6923076923076923
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 5,
+            "mean_probability": 0.873665501821139,
+            "observed_frequency": 0.8
+          }
+        ]
+      },
+      "test": {
+        "windows": 43,
+        "positives": 78,
+        "log_loss": 0.2666629394345696,
+        "brier": 0.08851171683915462,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 318,
+            "mean_probability": 0.0010088108864668155,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 50,
+            "mean_probability": 0.022462173695363838,
+            "observed_frequency": 0.08
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 35,
+            "mean_probability": 0.06809702456935063,
+            "observed_frequency": 0.3142857142857143
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 34,
+            "mean_probability": 0.13653521147829317,
+            "observed_frequency": 0.47058823529411764
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 49,
+            "mean_probability": 0.31584046835704394,
+            "observed_frequency": 0.46938775510204084
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 26,
+            "mean_probability": 0.6597041796257419,
+            "observed_frequency": 0.8461538461538461
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 4,
+            "mean_probability": 0.884275635288877,
+            "observed_frequency": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "model": "linear:seasonal_log",
+      "features": [
+        "is_other",
+        "is_leader",
+        "log_rank",
+        "rank_fraction",
+        "chart_depth",
+        "log_share",
+        "log_gap_leader",
+        "log_gap_above",
+        "log_gap_below",
+        "share_delta_1",
+        "share_delta_3",
+        "share_volatility_7",
+        "streak",
+        "observed_tenure",
+        "weighted_velocity",
+        "weekday_sin",
+        "weekday_cos",
+        "year_sin",
+        "year_cos",
+        "christmas_window",
+        "prior_year_observed",
+        "prior_year_rank_fraction",
+        "prior_year_log_share",
+        "horizon_days",
+        "artist_track_count"
+      ],
+      "calibration": {
+        "slope": 1.3256650188849655,
+        "intercept": 1.0780483073639593
+      },
+      "validation": {
+        "windows": 25,
+        "positives": 46,
+        "log_loss": 0.24758940574765906,
+        "brier": 0.08463712794606712,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 165,
+            "mean_probability": 0.0013868664232078256,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 44,
+            "mean_probability": 0.025674470346398862,
+            "observed_frequency": 0.045454545454545456
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 17,
+            "mean_probability": 0.07533875487946036,
+            "observed_frequency": 0.17647058823529413
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 26,
+            "mean_probability": 0.14370945152458017,
+            "observed_frequency": 0.4230769230769231
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 28,
+            "mean_probability": 0.3130442370739014,
+            "observed_frequency": 0.5714285714285714
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 14,
+            "mean_probability": 0.6152571990699938,
+            "observed_frequency": 0.6428571428571429
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 6,
+            "mean_probability": 0.8743558599568378,
+            "observed_frequency": 0.8333333333333334
+          }
+        ]
+      },
+      "test": {
+        "windows": 43,
+        "positives": 78,
+        "log_loss": 0.24597985409777579,
+        "brier": 0.08278301440884756,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 310,
+            "mean_probability": 0.0010051762450357478,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 55,
+            "mean_probability": 0.02378395236963427,
+            "observed_frequency": 0.07272727272727272
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 32,
+            "mean_probability": 0.07448134213965268,
+            "observed_frequency": 0.21875
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 37,
+            "mean_probability": 0.14403933148526896,
+            "observed_frequency": 0.3783783783783784
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 52,
+            "mean_probability": 0.3193501265160525,
+            "observed_frequency": 0.5769230769230769
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 26,
+            "mean_probability": 0.659102267547463,
+            "observed_frequency": 0.7692307692307693
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 4,
+            "mean_probability": 0.8702119399565769,
+            "observed_frequency": 0.75
+          }
+        ]
+      }
+    },
+    {
+      "model": "linear:phase_log",
+      "features": [
+        "is_other",
+        "is_leader",
+        "log_rank",
+        "rank_fraction",
+        "chart_depth",
+        "log_share",
+        "log_gap_leader",
+        "log_gap_above",
+        "log_gap_below",
+        "share_delta_1",
+        "share_delta_3",
+        "share_volatility_7",
+        "streak",
+        "observed_tenure",
+        "weighted_velocity",
+        "weekday_sin",
+        "weekday_cos",
+        "year_sin",
+        "year_cos",
+        "christmas_window",
+        "prior_year_observed",
+        "prior_year_rank_fraction",
+        "prior_year_log_share",
+        "play_delta_weight",
+        "horizon_days",
+        "artist_track_count"
+      ],
+      "calibration": {
+        "slope": 1.3201984176892572,
+        "intercept": 0.821972024990146
+      },
+      "validation": {
+        "windows": 25,
+        "positives": 46,
+        "log_loss": 0.22401766237966197,
+        "brier": 0.07580528918569394,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 150,
+            "mean_probability": 0.0015282195581590764,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 39,
+            "mean_probability": 0.024131233783405294,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 22,
+            "mean_probability": 0.07037394571882899,
+            "observed_frequency": 0.09090909090909091
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 26,
+            "mean_probability": 0.14852561022081912,
+            "observed_frequency": 0.3076923076923077
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 37,
+            "mean_probability": 0.3466246139971988,
+            "observed_frequency": 0.4864864864864865
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 18,
+            "mean_probability": 0.6526964123101132,
+            "observed_frequency": 0.6111111111111112
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 8,
+            "mean_probability": 0.8827746046000601,
+            "observed_frequency": 0.875
+          }
+        ]
+      },
+      "test": {
+        "windows": 43,
+        "positives": 78,
+        "log_loss": 0.23336984384297632,
+        "brier": 0.0773683335708589,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 255,
+            "mean_probability": 0.001150197688045008,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 54,
+            "mean_probability": 0.02528073130834924,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 21,
+            "mean_probability": 0.07331885926037322,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 28,
+            "mean_probability": 0.1404935266426022,
+            "observed_frequency": 0.10714285714285714
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 62,
+            "mean_probability": 0.33199213028653685,
+            "observed_frequency": 0.2903225806451613
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 58,
+            "mean_probability": 0.6516944156100015,
+            "observed_frequency": 0.5
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 38,
+            "mean_probability": 0.8948950923172656,
+            "observed_frequency": 0.7368421052631579
+          }
+        ]
+      }
+    },
+    {
+      "model": "linear:fourier_log",
+      "features": [
+        "is_other",
+        "is_leader",
+        "log_rank",
+        "rank_fraction",
+        "chart_depth",
+        "log_share",
+        "log_gap_leader",
+        "log_gap_above",
+        "log_gap_below",
+        "share_delta_1",
+        "share_delta_3",
+        "share_volatility_7",
+        "streak",
+        "observed_tenure",
+        "weighted_velocity",
+        "weekday_sin",
+        "weekday_cos",
+        "year_sin",
+        "year_cos",
+        "christmas_window",
+        "prior_year_observed",
+        "prior_year_rank_fraction",
+        "prior_year_log_share",
+        "dominant_freq_amplitude",
+        "wave_energy",
+        "horizon_days",
+        "artist_track_count"
+      ],
+      "calibration": {
+        "slope": 1.3478141489048439,
+        "intercept": 1.0865722535783866
+      },
+      "validation": {
+        "windows": 25,
+        "positives": 46,
+        "log_loss": 0.24495562652800268,
+        "brier": 0.08380683803842252,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 169,
+            "mean_probability": 0.0011404192124828052,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 42,
+            "mean_probability": 0.023404749814670917,
+            "observed_frequency": 0.023809523809523808
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 18,
+            "mean_probability": 0.07375145958789592,
+            "observed_frequency": 0.2777777777777778
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 25,
+            "mean_probability": 0.14926552079431477,
+            "observed_frequency": 0.4
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 25,
+            "mean_probability": 0.3145194511880194,
+            "observed_frequency": 0.64
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 15,
+            "mean_probability": 0.617157703644154,
+            "observed_frequency": 0.6
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 6,
+            "mean_probability": 0.8848517330041396,
+            "observed_frequency": 0.8333333333333334
+          }
+        ]
+      },
+      "test": {
+        "windows": 43,
+        "positives": 78,
+        "log_loss": 0.31554582767644357,
+        "brier": 0.09832197672753498,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 338,
+            "mean_probability": 0.0009284447162142613,
+            "observed_frequency": 0.0029585798816568047
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 55,
+            "mean_probability": 0.02757067674546682,
+            "observed_frequency": 0.2909090909090909
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 28,
+            "mean_probability": 0.07475774524474721,
+            "observed_frequency": 0.2857142857142857
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 30,
+            "mean_probability": 0.15209339406322625,
+            "observed_frequency": 0.6
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 34,
+            "mean_probability": 0.3403439488004791,
+            "observed_frequency": 0.4117647058823529
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 22,
+            "mean_probability": 0.6012895613248858,
+            "observed_frequency": 0.6363636363636364
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 9,
+            "mean_probability": 0.8602772643267662,
+            "observed_frequency": 0.7777777777777778
+          }
+        ]
+      }
+    },
+    {
+      "model": "linear:full_wave",
+      "features": [
+        "is_other",
+        "is_leader",
+        "log_rank",
+        "rank_fraction",
+        "chart_depth",
+        "log_share",
+        "log_gap_leader",
+        "log_gap_above",
+        "log_gap_below",
+        "share_delta_1",
+        "share_delta_3",
+        "share_volatility_7",
+        "streak",
+        "observed_tenure",
+        "weighted_velocity",
+        "weekday_sin",
+        "weekday_cos",
+        "year_sin",
+        "year_cos",
+        "christmas_window",
+        "prior_year_observed",
+        "prior_year_rank_fraction",
+        "prior_year_log_share",
+        "play_delta_weight",
+        "dominant_freq_amplitude",
+        "wave_energy",
+        "horizon_days",
+        "artist_track_count"
+      ],
+      "calibration": {
+        "slope": 1.3436667203516102,
+        "intercept": 0.7766951274761039
+      },
+      "validation": {
+        "windows": 25,
+        "positives": 46,
+        "log_loss": 0.2191934063774223,
+        "brier": 0.07412483113822955,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 154,
+            "mean_probability": 0.0015865305566016136,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 36,
+            "mean_probability": 0.026090910575974985,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 21,
+            "mean_probability": 0.07228002436903058,
+            "observed_frequency": 0.09523809523809523
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 24,
+            "mean_probability": 0.15298098034853894,
+            "observed_frequency": 0.2916666666666667
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 35,
+            "mean_probability": 0.3460491983115588,
+            "observed_frequency": 0.4857142857142857
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 20,
+            "mean_probability": 0.636248044837566,
+            "observed_frequency": 0.6
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 10,
+            "mean_probability": 0.8816664540831525,
+            "observed_frequency": 0.8
+          }
+        ]
+      },
+      "test": {
+        "windows": 43,
+        "positives": 78,
+        "log_loss": 0.24544408971907494,
+        "brier": 0.08144624486829706,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 257,
+            "mean_probability": 0.001121007940134909,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 48,
+            "mean_probability": 0.02356614242740689,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 26,
+            "mean_probability": 0.0726887699853511,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 26,
+            "mean_probability": 0.14230049707792178,
+            "observed_frequency": 0.11538461538461539
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 63,
+            "mean_probability": 0.3540812398121146,
+            "observed_frequency": 0.31746031746031744
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 51,
+            "mean_probability": 0.6633304759292783,
+            "observed_frequency": 0.47058823529411764
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 45,
+            "mean_probability": 0.8981163427184963,
+            "observed_frequency": 0.6888888888888889
+          }
+        ]
+      }
+    },
+    {
+      "model": "linear:full_wave_linear",
+      "features": [
+        "is_other",
+        "is_leader",
+        "log_rank",
+        "rank_fraction",
+        "chart_depth",
+        "log_share",
+        "log_gap_leader",
+        "log_gap_above",
+        "log_gap_below",
+        "share_delta_1",
+        "share_delta_3",
+        "share_volatility_7",
+        "streak",
+        "observed_tenure",
+        "linear_velocity",
+        "weekday_sin",
+        "weekday_cos",
+        "year_sin",
+        "year_cos",
+        "christmas_window",
+        "prior_year_observed",
+        "prior_year_rank_fraction",
+        "prior_year_log_share",
+        "play_delta_weight",
+        "dominant_freq_amplitude",
+        "wave_energy",
+        "horizon_days",
+        "artist_track_count"
+      ],
+      "calibration": {
+        "slope": 1.3377618851744444,
+        "intercept": 0.76772196530279
+      },
+      "validation": {
+        "windows": 25,
+        "positives": 46,
+        "log_loss": 0.2195113446575587,
+        "brier": 0.07432803322394553,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 152,
+            "mean_probability": 0.0015495316994016965,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 36,
+            "mean_probability": 0.024996425057696073,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 23,
+            "mean_probability": 0.07061931102122836,
+            "observed_frequency": 0.08695652173913043
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 25,
+            "mean_probability": 0.15610321787074133,
+            "observed_frequency": 0.32
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 35,
+            "mean_probability": 0.35482150380777916,
+            "observed_frequency": 0.4857142857142857
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 19,
+            "mean_probability": 0.644334561324996,
+            "observed_frequency": 0.5263157894736842
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 10,
+            "mean_probability": 0.8846367537610218,
+            "observed_frequency": 0.9
+          }
+        ]
+      },
+      "test": {
+        "windows": 43,
+        "positives": 78,
+        "log_loss": 0.24341622344543717,
+        "brier": 0.08076507886784945,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 257,
+            "mean_probability": 0.0011909447075565112,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 48,
+            "mean_probability": 0.024102987875615812,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 25,
+            "mean_probability": 0.07294789300368439,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 26,
+            "mean_probability": 0.1387398527825206,
+            "observed_frequency": 0.11538461538461539
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 65,
+            "mean_probability": 0.355275402139326,
+            "observed_frequency": 0.3076923076923077
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 49,
+            "mean_probability": 0.6653727533087174,
+            "observed_frequency": 0.4489795918367347
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 46,
+            "mean_probability": 0.8948814875875205,
+            "observed_frequency": 0.717391304347826
+          }
+        ]
+      }
+    },
+    {
+      "model": "linear:legacy_eleven",
+      "features": [
+        "is_other",
+        "rank_moving_avg",
+        "peak_rank",
+        "days_on_chart",
+        "streams",
+        "weighted_velocity",
+        "days_since_start",
+        "play_delta_weight",
+        "rank_change_ratio",
+        "stream_delta",
+        "dominant_freq_amplitude",
+        "wave_energy",
+        "horizon_days",
+        "artist_track_count"
+      ],
+      "calibration": {
+        "slope": 1.320519527395307,
+        "intercept": 0.6925384099512227
+      },
+      "validation": {
+        "windows": 25,
+        "positives": 46,
+        "log_loss": 0.27479694595394016,
+        "brier": 0.09136060374262021,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 172,
+            "mean_probability": 0.0013272573087612868,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 44,
+            "mean_probability": 0.02506628324029777,
+            "observed_frequency": 0.11363636363636363
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 14,
+            "mean_probability": 0.07470512749623832,
+            "observed_frequency": 0.21428571428571427
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 18,
+            "mean_probability": 0.14899599406633776,
+            "observed_frequency": 0.3888888888888889
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 32,
+            "mean_probability": 0.32213792728668506,
+            "observed_frequency": 0.59375
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 16,
+            "mean_probability": 0.6517511895798997,
+            "observed_frequency": 0.5625
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 4,
+            "mean_probability": 0.896605609370939,
+            "observed_frequency": 0.75
+          }
+        ]
+      },
+      "test": {
+        "windows": 43,
+        "positives": 78,
+        "log_loss": 0.5860885683786878,
+        "brier": 0.1199466168856165,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 365,
+            "mean_probability": 0.0005723983742713107,
+            "observed_frequency": 0.06575342465753424
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 56,
+            "mean_probability": 0.024089349078743303,
+            "observed_frequency": 0.25
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 20,
+            "mean_probability": 0.07329621081960132,
+            "observed_frequency": 0.25
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 27,
+            "mean_probability": 0.14383144657379146,
+            "observed_frequency": 0.4444444444444444
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 31,
+            "mean_probability": 0.3212332094023397,
+            "observed_frequency": 0.3548387096774194
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 15,
+            "mean_probability": 0.6469020841965486,
+            "observed_frequency": 0.6666666666666666
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 2,
+            "mean_probability": 0.8878064528264984,
+            "observed_frequency": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "model": "xgb:rank_only",
+      "features": [
+        "is_other",
+        "is_leader",
+        "log_rank",
+        "rank_fraction",
+        "chart_depth",
+        "horizon_days",
+        "artist_track_count"
+      ],
+      "calibration": {
+        "slope": 1.300859843254284,
+        "intercept": 0.03421420387461895
+      },
+      "validation": {
+        "windows": 25,
+        "positives": 46,
+        "log_loss": 0.23221535458109127,
+        "brier": 0.0813537843791397,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 185,
+            "mean_probability": 0.0009379506006891072,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 16,
+            "mean_probability": 0.017537978635719854,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 25,
+            "mean_probability": 0.1448360618787973,
+            "observed_frequency": 0.32
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 31,
+            "mean_probability": 0.41887564101395625,
+            "observed_frequency": 0.41935483870967744
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 43,
+            "mean_probability": 0.5835668689448561,
+            "observed_frequency": 0.5813953488372093
+          }
+        ]
+      },
+      "test": {
+        "windows": 43,
+        "positives": 78,
+        "log_loss": 0.22990973232197306,
+        "brier": 0.07828807394072307,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 311,
+            "mean_probability": 0.0009472835702369555,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 28,
+            "mean_probability": 0.018343164727363838,
+            "observed_frequency": 0.07142857142857142
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 43,
+            "mean_probability": 0.14833066866390093,
+            "observed_frequency": 0.18604651162790697
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 49,
+            "mean_probability": 0.4206518442379536,
+            "observed_frequency": 0.42857142857142855
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 85,
+            "mean_probability": 0.5815481413732573,
+            "observed_frequency": 0.5529411764705883
+          }
+        ]
+      }
+    },
+    {
+      "model": "xgb:linear_momentum",
+      "features": [
+        "is_other",
+        "is_leader",
+        "log_rank",
+        "rank_fraction",
+        "chart_depth",
+        "log_share",
+        "log_gap_leader",
+        "log_gap_above",
+        "log_gap_below",
+        "share_delta_1",
+        "share_delta_3",
+        "share_volatility_7",
+        "streak",
+        "observed_tenure",
+        "linear_velocity",
+        "horizon_days",
+        "artist_track_count"
+      ],
+      "calibration": {
+        "slope": 1.0596564327662181,
+        "intercept": 0.21009915915897168
+      },
+      "validation": {
+        "windows": 25,
+        "positives": 46,
+        "log_loss": 0.1650439859626934,
+        "brier": 0.053217001903377144,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 160,
+            "mean_probability": 0.0038592361917819977,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 45,
+            "mean_probability": 0.023363255040364385,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 13,
+            "mean_probability": 0.07021339030107668,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 7,
+            "mean_probability": 0.1395148692808619,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 31,
+            "mean_probability": 0.33610127390645644,
+            "observed_frequency": 0.4838709677419355
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 33,
+            "mean_probability": 0.6728759333175708,
+            "observed_frequency": 0.6666666666666666
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 11,
+            "mean_probability": 0.8844653604752925,
+            "observed_frequency": 0.8181818181818182
+          }
+        ]
+      },
+      "test": {
+        "windows": 43,
+        "positives": 78,
+        "log_loss": 0.1800805442974438,
+        "brier": 0.0581844345935606,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 285,
+            "mean_probability": 0.003947241671591905,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 74,
+            "mean_probability": 0.0246178278927916,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 17,
+            "mean_probability": 0.0681850740854902,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 12,
+            "mean_probability": 0.1716124045048123,
+            "observed_frequency": 0.16666666666666666
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 32,
+            "mean_probability": 0.3668216618212564,
+            "observed_frequency": 0.34375
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 45,
+            "mean_probability": 0.6400374272721012,
+            "observed_frequency": 0.6
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 51,
+            "mean_probability": 0.8818977103564086,
+            "observed_frequency": 0.7450980392156863
+          }
+        ]
+      }
+    },
+    {
+      "model": "xgb:log_momentum",
+      "features": [
+        "is_other",
+        "is_leader",
+        "log_rank",
+        "rank_fraction",
+        "chart_depth",
+        "log_share",
+        "log_gap_leader",
+        "log_gap_above",
+        "log_gap_below",
+        "share_delta_1",
+        "share_delta_3",
+        "share_volatility_7",
+        "streak",
+        "observed_tenure",
+        "weighted_velocity",
+        "horizon_days",
+        "artist_track_count"
+      ],
+      "calibration": {
+        "slope": 1.0596564327662181,
+        "intercept": 0.21009915915897168
+      },
+      "validation": {
+        "windows": 25,
+        "positives": 46,
+        "log_loss": 0.1650439859626934,
+        "brier": 0.053217001903377144,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 160,
+            "mean_probability": 0.0038592361917819977,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 45,
+            "mean_probability": 0.023363255040364385,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 13,
+            "mean_probability": 0.07021339030107668,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 7,
+            "mean_probability": 0.1395148692808619,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 31,
+            "mean_probability": 0.33610127390645644,
+            "observed_frequency": 0.4838709677419355
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 33,
+            "mean_probability": 0.6728759333175708,
+            "observed_frequency": 0.6666666666666666
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 11,
+            "mean_probability": 0.8844653604752925,
+            "observed_frequency": 0.8181818181818182
+          }
+        ]
+      },
+      "test": {
+        "windows": 43,
+        "positives": 78,
+        "log_loss": 0.1800805442974438,
+        "brier": 0.0581844345935606,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 285,
+            "mean_probability": 0.003947241671591905,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 74,
+            "mean_probability": 0.0246178278927916,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 17,
+            "mean_probability": 0.0681850740854902,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 12,
+            "mean_probability": 0.1716124045048123,
+            "observed_frequency": 0.16666666666666666
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 32,
+            "mean_probability": 0.3668216618212564,
+            "observed_frequency": 0.34375
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 45,
+            "mean_probability": 0.6400374272721012,
+            "observed_frequency": 0.6
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 51,
+            "mean_probability": 0.8818977103564086,
+            "observed_frequency": 0.7450980392156863
+          }
+        ]
+      }
+    },
+    {
+      "model": "xgb:seasonal_log",
+      "features": [
+        "is_other",
+        "is_leader",
+        "log_rank",
+        "rank_fraction",
+        "chart_depth",
+        "log_share",
+        "log_gap_leader",
+        "log_gap_above",
+        "log_gap_below",
+        "share_delta_1",
+        "share_delta_3",
+        "share_volatility_7",
+        "streak",
+        "observed_tenure",
+        "weighted_velocity",
+        "weekday_sin",
+        "weekday_cos",
+        "year_sin",
+        "year_cos",
+        "christmas_window",
+        "prior_year_observed",
+        "prior_year_rank_fraction",
+        "prior_year_log_share",
+        "horizon_days",
+        "artist_track_count"
+      ],
+      "calibration": {
+        "slope": 1.0344891058717807,
+        "intercept": 0.22554711442432146
+      },
+      "validation": {
+        "windows": 25,
+        "positives": 46,
+        "log_loss": 0.16689533316264707,
+        "brier": 0.05341598071022556,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 157,
+            "mean_probability": 0.004109983349328139,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 44,
+            "mean_probability": 0.02330340939687394,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 12,
+            "mean_probability": 0.06763935288895738,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 12,
+            "mean_probability": 0.1354860926876472,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 31,
+            "mean_probability": 0.3387935928911175,
+            "observed_frequency": 0.45161290322580644
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 30,
+            "mean_probability": 0.6589418044727823,
+            "observed_frequency": 0.6666666666666666
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 14,
+            "mean_probability": 0.8624633016078391,
+            "observed_frequency": 0.8571428571428571
+          }
+        ]
+      },
+      "test": {
+        "windows": 43,
+        "positives": 78,
+        "log_loss": 0.1814583047761764,
+        "brier": 0.058560824459327594,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 273,
+            "mean_probability": 0.004165663206688282,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 81,
+            "mean_probability": 0.024316746929273957,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 19,
+            "mean_probability": 0.06451686560925855,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 9,
+            "mean_probability": 0.14744970006231548,
+            "observed_frequency": 0.1111111111111111
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 36,
+            "mean_probability": 0.33103070827843006,
+            "observed_frequency": 0.3333333333333333
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 50,
+            "mean_probability": 0.6352749739257135,
+            "observed_frequency": 0.6
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 48,
+            "mean_probability": 0.8777600551474984,
+            "observed_frequency": 0.7291666666666666
+          }
+        ]
+      }
+    },
+    {
+      "model": "xgb:phase_log",
+      "features": [
+        "is_other",
+        "is_leader",
+        "log_rank",
+        "rank_fraction",
+        "chart_depth",
+        "log_share",
+        "log_gap_leader",
+        "log_gap_above",
+        "log_gap_below",
+        "share_delta_1",
+        "share_delta_3",
+        "share_volatility_7",
+        "streak",
+        "observed_tenure",
+        "weighted_velocity",
+        "weekday_sin",
+        "weekday_cos",
+        "year_sin",
+        "year_cos",
+        "christmas_window",
+        "prior_year_observed",
+        "prior_year_rank_fraction",
+        "prior_year_log_share",
+        "play_delta_weight",
+        "horizon_days",
+        "artist_track_count"
+      ],
+      "calibration": {
+        "slope": 1.043403914847771,
+        "intercept": 0.2133803572021461
+      },
+      "validation": {
+        "windows": 25,
+        "positives": 46,
+        "log_loss": 0.157592219936923,
+        "brier": 0.050532754413525866,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 160,
+            "mean_probability": 0.004118903703252328,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 44,
+            "mean_probability": 0.024879540609969285,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 12,
+            "mean_probability": 0.06852459986969933,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 12,
+            "mean_probability": 0.15169668912388873,
+            "observed_frequency": 0.08333333333333333
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 28,
+            "mean_probability": 0.35018366124686606,
+            "observed_frequency": 0.4642857142857143
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 32,
+            "mean_probability": 0.6612852088133884,
+            "observed_frequency": 0.65625
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 12,
+            "mean_probability": 0.8625965478814414,
+            "observed_frequency": 0.9166666666666666
+          }
+        ]
+      },
+      "test": {
+        "windows": 43,
+        "positives": 78,
+        "log_loss": 0.18267607267733044,
+        "brier": 0.059219052012970716,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 279,
+            "mean_probability": 0.00406521862597143,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 78,
+            "mean_probability": 0.024742191094105796,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 16,
+            "mean_probability": 0.06488317062086135,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 10,
+            "mean_probability": 0.15141260766174514,
+            "observed_frequency": 0.1
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 39,
+            "mean_probability": 0.3520630001305055,
+            "observed_frequency": 0.3333333333333333
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 42,
+            "mean_probability": 0.6351771298257545,
+            "observed_frequency": 0.5476190476190477
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 52,
+            "mean_probability": 0.8713514555862578,
+            "observed_frequency": 0.7884615384615384
+          }
+        ]
+      }
+    },
+    {
+      "model": "xgb:fourier_log",
+      "features": [
+        "is_other",
+        "is_leader",
+        "log_rank",
+        "rank_fraction",
+        "chart_depth",
+        "log_share",
+        "log_gap_leader",
+        "log_gap_above",
+        "log_gap_below",
+        "share_delta_1",
+        "share_delta_3",
+        "share_volatility_7",
+        "streak",
+        "observed_tenure",
+        "weighted_velocity",
+        "weekday_sin",
+        "weekday_cos",
+        "year_sin",
+        "year_cos",
+        "christmas_window",
+        "prior_year_observed",
+        "prior_year_rank_fraction",
+        "prior_year_log_share",
+        "dominant_freq_amplitude",
+        "wave_energy",
+        "horizon_days",
+        "artist_track_count"
+      ],
+      "calibration": {
+        "slope": 1.0521592525370576,
+        "intercept": 0.24164905626565344
+      },
+      "validation": {
+        "windows": 25,
+        "positives": 46,
+        "log_loss": 0.16228484210647706,
+        "brier": 0.05194927539985631,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 157,
+            "mean_probability": 0.004213862041896367,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 50,
+            "mean_probability": 0.022295746324798776,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 8,
+            "mean_probability": 0.07206756477652626,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 10,
+            "mean_probability": 0.12745523361181832,
+            "observed_frequency": 0.1
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 32,
+            "mean_probability": 0.3436458576676244,
+            "observed_frequency": 0.40625
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 30,
+            "mean_probability": 0.6645675538790025,
+            "observed_frequency": 0.7
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 13,
+            "mean_probability": 0.8678767406352357,
+            "observed_frequency": 0.8461538461538461
+          }
+        ]
+      },
+      "test": {
+        "windows": 43,
+        "positives": 78,
+        "log_loss": 0.17981491750992062,
+        "brier": 0.05836535923451609,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 277,
+            "mean_probability": 0.004095456335039444,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 86,
+            "mean_probability": 0.02287391984067293,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 10,
+            "mean_probability": 0.0635892475356539,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 11,
+            "mean_probability": 0.14382195896200517,
+            "observed_frequency": 0.09090909090909091
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 34,
+            "mean_probability": 0.3468459285279237,
+            "observed_frequency": 0.3235294117647059
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 47,
+            "mean_probability": 0.6289683688671203,
+            "observed_frequency": 0.5957446808510638
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 51,
+            "mean_probability": 0.8803806088146158,
+            "observed_frequency": 0.7450980392156863
+          }
+        ]
+      }
+    },
+    {
+      "model": "xgb:full_wave",
+      "features": [
+        "is_other",
+        "is_leader",
+        "log_rank",
+        "rank_fraction",
+        "chart_depth",
+        "log_share",
+        "log_gap_leader",
+        "log_gap_above",
+        "log_gap_below",
+        "share_delta_1",
+        "share_delta_3",
+        "share_volatility_7",
+        "streak",
+        "observed_tenure",
+        "weighted_velocity",
+        "weekday_sin",
+        "weekday_cos",
+        "year_sin",
+        "year_cos",
+        "christmas_window",
+        "prior_year_observed",
+        "prior_year_rank_fraction",
+        "prior_year_log_share",
+        "play_delta_weight",
+        "dominant_freq_amplitude",
+        "wave_energy",
+        "horizon_days",
+        "artist_track_count"
+      ],
+      "calibration": {
+        "slope": 1.1068095178523623,
+        "intercept": 0.21665054763689637
+      },
+      "validation": {
+        "windows": 25,
+        "positives": 46,
+        "log_loss": 0.15439591045765788,
+        "brier": 0.04949612187442459,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 168,
+            "mean_probability": 0.003026309963294747,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 40,
+            "mean_probability": 0.025453266766525307,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 11,
+            "mean_probability": 0.07312109421008002,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 12,
+            "mean_probability": 0.15608486359731102,
+            "observed_frequency": 0.16666666666666666
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 25,
+            "mean_probability": 0.366343991584829,
+            "observed_frequency": 0.48
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 30,
+            "mean_probability": 0.6643652444046636,
+            "observed_frequency": 0.6666666666666666
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 14,
+            "mean_probability": 0.8637817754940444,
+            "observed_frequency": 0.8571428571428571
+          }
+        ]
+      },
+      "test": {
+        "windows": 43,
+        "positives": 78,
+        "log_loss": 0.1826074028403223,
+        "brier": 0.05892709838856611,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 295,
+            "mean_probability": 0.0030665807921883273,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 69,
+            "mean_probability": 0.02521675680947202,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 11,
+            "mean_probability": 0.06642295074640288,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 9,
+            "mean_probability": 0.1563860942415552,
+            "observed_frequency": 0.1111111111111111
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 32,
+            "mean_probability": 0.3437601507768363,
+            "observed_frequency": 0.3125
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 46,
+            "mean_probability": 0.6308874155438581,
+            "observed_frequency": 0.5434782608695652
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 54,
+            "mean_probability": 0.8823694081610998,
+            "observed_frequency": 0.7777777777777778
+          }
+        ]
+      }
+    },
+    {
+      "model": "xgb:full_wave_linear",
+      "features": [
+        "is_other",
+        "is_leader",
+        "log_rank",
+        "rank_fraction",
+        "chart_depth",
+        "log_share",
+        "log_gap_leader",
+        "log_gap_above",
+        "log_gap_below",
+        "share_delta_1",
+        "share_delta_3",
+        "share_volatility_7",
+        "streak",
+        "observed_tenure",
+        "linear_velocity",
+        "weekday_sin",
+        "weekday_cos",
+        "year_sin",
+        "year_cos",
+        "christmas_window",
+        "prior_year_observed",
+        "prior_year_rank_fraction",
+        "prior_year_log_share",
+        "play_delta_weight",
+        "dominant_freq_amplitude",
+        "wave_energy",
+        "horizon_days",
+        "artist_track_count"
+      ],
+      "calibration": {
+        "slope": 1.1068095178523623,
+        "intercept": 0.21665054763689637
+      },
+      "validation": {
+        "windows": 25,
+        "positives": 46,
+        "log_loss": 0.15439591045765788,
+        "brier": 0.04949612187442459,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 168,
+            "mean_probability": 0.003026309963294747,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 40,
+            "mean_probability": 0.025453266766525307,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 11,
+            "mean_probability": 0.07312109421008002,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 12,
+            "mean_probability": 0.15608486359731102,
+            "observed_frequency": 0.16666666666666666
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 25,
+            "mean_probability": 0.366343991584829,
+            "observed_frequency": 0.48
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 30,
+            "mean_probability": 0.6643652444046636,
+            "observed_frequency": 0.6666666666666666
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 14,
+            "mean_probability": 0.8637817754940444,
+            "observed_frequency": 0.8571428571428571
+          }
+        ]
+      },
+      "test": {
+        "windows": 43,
+        "positives": 78,
+        "log_loss": 0.1826074028403223,
+        "brier": 0.05892709838856611,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 295,
+            "mean_probability": 0.0030665807921883273,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 69,
+            "mean_probability": 0.02521675680947202,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 11,
+            "mean_probability": 0.06642295074640288,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 9,
+            "mean_probability": 0.1563860942415552,
+            "observed_frequency": 0.1111111111111111
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 32,
+            "mean_probability": 0.3437601507768363,
+            "observed_frequency": 0.3125
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 46,
+            "mean_probability": 0.6308874155438581,
+            "observed_frequency": 0.5434782608695652
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 54,
+            "mean_probability": 0.8823694081610998,
+            "observed_frequency": 0.7777777777777778
+          }
+        ]
+      }
+    },
+    {
+      "model": "xgb:legacy_eleven",
+      "features": [
+        "is_other",
+        "rank_moving_avg",
+        "peak_rank",
+        "days_on_chart",
+        "streams",
+        "weighted_velocity",
+        "days_since_start",
+        "play_delta_weight",
+        "rank_change_ratio",
+        "stream_delta",
+        "dominant_freq_amplitude",
+        "wave_energy",
+        "horizon_days",
+        "artist_track_count"
+      ],
+      "calibration": {
+        "slope": 0.7696731181508446,
+        "intercept": -0.18939026610040274
+      },
+      "validation": {
+        "windows": 25,
+        "positives": 46,
+        "log_loss": 0.26452604380854156,
+        "brier": 0.08445752229936977,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 120,
+            "mean_probability": 0.007008108946721187,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 83,
+            "mean_probability": 0.020980954313640526,
+            "observed_frequency": 0.060240963855421686
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 21,
+            "mean_probability": 0.0757054935442526,
+            "observed_frequency": 0.09523809523809523
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 19,
+            "mean_probability": 0.1343710363364571,
+            "observed_frequency": 0.3684210526315789
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 33,
+            "mean_probability": 0.3277203236228576,
+            "observed_frequency": 0.42424242424242425
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 21,
+            "mean_probability": 0.6776095091739269,
+            "observed_frequency": 0.7142857142857143
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 3,
+            "mean_probability": 0.8573011139070958,
+            "observed_frequency": 1.0
+          }
+        ]
+      },
+      "test": {
+        "windows": 43,
+        "positives": 78,
+        "log_loss": 0.28534694776026603,
+        "brier": 0.09397932677117316,
+        "unrepresented_artist_wins": 0,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "upper": 0.01,
+            "count": 195,
+            "mean_probability": 0.006538207522581971,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.01,
+            "upper": 0.05,
+            "count": 141,
+            "mean_probability": 0.01959439843963422,
+            "observed_frequency": 0.0425531914893617
+          },
+          {
+            "lower": 0.05,
+            "upper": 0.1,
+            "count": 47,
+            "mean_probability": 0.0749445559900558,
+            "observed_frequency": 0.14893617021276595
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 36,
+            "mean_probability": 0.1409526138848543,
+            "observed_frequency": 0.4444444444444444
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.5,
+            "count": 44,
+            "mean_probability": 0.33024127768078465,
+            "observed_frequency": 0.45454545454545453
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.8,
+            "count": 50,
+            "mean_probability": 0.6542692428895692,
+            "observed_frequency": 0.52
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 3,
+            "mean_probability": 0.8304278536167544,
+            "observed_frequency": 1.0
+          }
+        ]
+      }
+    }
+  ],
+  "paired_test_contrasts": [
+    {
+      "treatment": "linear:log_momentum",
+      "control": "linear:linear_momentum",
+      "days": 17,
+      "mean_log_loss_improvement": -0.0030714282985691843,
+      "block_days": 7,
+      "interval_95": null
+    },
+    {
+      "treatment": "linear:phase_log",
+      "control": "linear:seasonal_log",
+      "days": 17,
+      "mean_log_loss_improvement": 0.011987578218903403,
+      "block_days": 7,
+      "interval_95": null
+    },
+    {
+      "treatment": "linear:fourier_log",
+      "control": "linear:seasonal_log",
+      "days": 17,
+      "mean_log_loss_improvement": -0.07598658579402719,
+      "block_days": 7,
+      "interval_95": null
+    },
+    {
+      "treatment": "linear:full_wave",
+      "control": "linear:seasonal_log",
+      "days": 17,
+      "mean_log_loss_improvement": 0.0014924623610400867,
+      "block_days": 7,
+      "interval_95": null
+    },
+    {
+      "treatment": "linear:full_wave",
+      "control": "linear:full_wave_linear",
+      "days": 17,
+      "mean_log_loss_improvement": -0.001840311738531142,
+      "block_days": 7,
+      "interval_95": null
+    },
+    {
+      "treatment": "linear:full_wave",
+      "control": "baseline:persistence",
+      "days": 17,
+      "mean_log_loss_improvement": 0.08017798796381077,
+      "block_days": 7,
+      "interval_95": null
+    },
+    {
+      "treatment": "xgb:log_momentum",
+      "control": "xgb:linear_momentum",
+      "days": 17,
+      "mean_log_loss_improvement": 0.0,
+      "block_days": 7,
+      "interval_95": null
+    },
+    {
+      "treatment": "xgb:phase_log",
+      "control": "xgb:seasonal_log",
+      "days": 17,
+      "mean_log_loss_improvement": -0.0006931562913602124,
+      "block_days": 7,
+      "interval_95": null
+    },
+    {
+      "treatment": "xgb:fourier_log",
+      "control": "xgb:seasonal_log",
+      "days": 17,
+      "mean_log_loss_improvement": 0.001602001706443421,
+      "block_days": 7,
+      "interval_95": null
+    },
+    {
+      "treatment": "xgb:full_wave",
+      "control": "xgb:seasonal_log",
+      "days": 17,
+      "mean_log_loss_improvement": -1.1993682758340237e-05,
+      "block_days": 7,
+      "interval_95": null
+    },
+    {
+      "treatment": "xgb:full_wave",
+      "control": "xgb:full_wave_linear",
+      "days": 17,
+      "mean_log_loss_improvement": 0.0,
+      "block_days": 7,
+      "interval_95": null
+    },
+    {
+      "treatment": "xgb:full_wave",
+      "control": "baseline:persistence",
+      "days": 17,
+      "mean_log_loss_improvement": 0.13509886935601934,
+      "block_days": 7,
+      "interval_95": null
+    }
+  ]
+}

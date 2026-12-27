@@ -29,17 +29,20 @@ def main():
     )
     form = QFormLayout()
     command = QComboBox()
-    command.addItems(["validate", "train", "predict", "backtest"])
+    command.addItems(["validate", "train", "predict", "backtest", "benchmark"])
     form.addRow("Action", command)
     fields = {}
     for key, label in (
         ("data", "Chart CSV"),
         ("model", "Model directory"),
-        ("output", "Output file / new model directory"),
+        ("output", "Output file / new run directory"),
         ("train-through", "Training cutoff"),
+        ("validation-through", "Benchmark validation target cutoff"),
+        ("test-through", "Benchmark test target cutoff"),
         ("start", "Backtest first origin"),
         ("end", "Backtest last origin"),
         ("config", "Optional training config"),
+        ("top-k", "Top K (default 5)"),
     ):
         edit = QLineEdit()
         fields[key] = edit
@@ -70,8 +73,9 @@ def main():
         keys = {
             "validate": [],
             "train": ["train-through", "output", "config"],
-            "predict": ["model", "output"],
-            "backtest": ["model", "output", "start", "end"],
+            "predict": ["model", "output", "top-k"],
+            "backtest": ["model", "output", "start", "end", "top-k"],
+            "benchmark": ["train-through", "validation-through", "test-through", "output", "top-k"],
         }[action]
         for key in keys:
             if fields[key].text().strip():

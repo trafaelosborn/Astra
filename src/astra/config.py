@@ -14,12 +14,15 @@ class FeatureConfig:
     fft_scaling_factor: float = 1.0
     rolling_window: int = 3
     hype_cap: float = 50.0
+    profile: str = "legacy"
 
     def __post_init__(self):
         for name in ("hilbert_window", "fft_window_size", "rolling_window"):
             value = getattr(self, name)
             if not isinstance(value, int) or isinstance(value, bool) or value < 1:
                 raise ValueError(f"{name} must be a positive integer")
+        if self.profile not in {"legacy", "market"}:
+            raise ValueError("profile must be legacy or market")
         if self.fft_window not in {"hann", "none"}:
             raise ValueError("fft_window must be 'hann' or 'none'")
         for name in ("fft_scaling_factor", "hype_cap"):
@@ -45,10 +48,19 @@ class ModelConfig:
     lstm_epochs: int = 20
     lstm_batch_size: int = 64
     threads: int = 2
+    target: str = "legacy"
+    assignment: str = "hungarian"
+    prediction_weight: float = 1.0
 
     def __post_init__(self):
-        if self.mode not in {"xgb", "ensemble"}:
-            raise ValueError("mode must be 'xgb' or 'ensemble'")
+        if self.mode not in {"xgb", "ensemble", "persistence", "momentum"}:
+            raise ValueError("mode must be xgb, ensemble, persistence or momentum")
+        if self.target not in {"legacy", "censored"}:
+            raise ValueError("target must be legacy or censored")
+        if self.assignment not in {"hungarian", "ordered"}:
+            raise ValueError("assignment must be hungarian or ordered")
+        if not math.isfinite(self.prediction_weight) or not 0 <= self.prediction_weight <= 1:
+            raise ValueError("prediction_weight must be in [0, 1]")
         for name in (
             "n_estimators",
             "max_depth",
@@ -75,6 +87,10 @@ class ModelConfig:
 class Config:
     features: FeatureConfig = field(default_factory=FeatureConfig)
     model: ModelConfig = field(default_factory=ModelConfig)
+
+    def __post_init__(self):
+        if self.model.mode == "momentum" and self.features.profile != "market":
+            raise ValueError("Momentum requires the market feature profile")
 
     def to_dict(self):
         return asdict(self)
