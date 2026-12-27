@@ -2,7 +2,7 @@
 
 import json
 from dataclasses import dataclass
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 import numpy as np
@@ -138,7 +138,12 @@ def train_model(frame, train_through, config=None):
         neural = _train_lstm(x_train, y_train, params) if params.mode == "ensemble" else None
     packages = ["numpy", "pandas", "scipy", "scikit-learn", "xgboost"]
     if neural is not None:
-        packages.append("tensorflow")
+        # CPU-only installations expose the same tensorflow import but different metadata.
+        try:
+            version("tensorflow")
+            packages.append("tensorflow")
+        except PackageNotFoundError:
+            packages.append("tensorflow-cpu")
     metadata = {
         "format_version": 2,
         "feature_columns": columns,
