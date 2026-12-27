@@ -84,7 +84,9 @@ def _truth(series):
     return series.astype(str).str.lower().isin(["1", "true", "yes"])
 
 
-def validate_quotes(quotes, allow_indicative=False):
+def validate_quotes(quotes, allow_indicative=False, forecast_horizon=1):
+    if forecast_horizon not in (1, 2):
+        raise ValueError("Only explicit chart horizons one and two are supported")
     missing = set(QUOTE_REQUIRED) - set(quotes.columns)
     if missing:
         raise ValueError(f"Missing historical quote columns: {sorted(missing)}")
@@ -120,8 +122,8 @@ def validate_quotes(quotes, allow_indicative=False):
         )
     if q["candidate_id"].eq(OTHER).any():
         raise ValueError("OTHER is not an individual tradable contract")
-    if not (q["target_start"] == q["origin"] + pd.Timedelta(days=1)).all():
-        raise ValueError("Forecast target must begin on the next chart day")
+    if not (q["target_start"] == q["origin"] + pd.Timedelta(days=forecast_horizon)).all():
+        raise ValueError("Forecast target must match the explicit chart horizon")
     if not (
         (q["contract_start"] <= q["target_start"])
         & (q["target_end"] >= q["target_start"])
@@ -145,7 +147,7 @@ def validate_quotes(quotes, allow_indicative=False):
         raise ValueError(
             "Quote must be after chart availability and market open, before known outcome/close"
         )
-    earliest_chart_release = pd.to_datetime(q["target_start"], utc=True)
+    earliest_chart_release = pd.to_datetime(q["origin"] + pd.Timedelta(days=1), utc=True)
     if not q["chart_available_at"].ge(earliest_chart_release).all():
         raise ValueError("Origin chart availability cannot precede end of origin chart day")
     if not (
@@ -236,6 +238,7 @@ def run_paper_replay(
     max_open_cost=10,
     min_edge=0.02,
     allow_indicative=False,
+    forecast_horizon=1,
 ):
     """Apply a fixed policy independently to each model. Never place actual orders."""
     cash_start, stake, exposure_cap, edge = map(
@@ -246,7 +249,7 @@ def run_paper_replay(
             "Require 0 < per-trade budget <= exposure cap <= starting cash; valid edge"
         )
     f = validate_forecasts(forecasts)
-    q = validate_quotes(quotes, allow_indicative)
+    q = validate_quotes(quotes, allow_indicative, forecast_horizon)
     joined = q.merge(f, on=JOIN, how="left", validate="many_to_many")
     matched = joined[joined["model"].notna()].copy()
     if matched.empty:
