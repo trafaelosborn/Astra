@@ -1,0 +1,63 @@
+{
+  "note": "Post-hoc H4 forecast for new releases only. Skips missing chart timing. Same single-contract fee assumptions, indicative candle closes only.",
+  "calibration": {
+    "weeks": 7,
+    "covered": 1,
+    "prior": 0.09803921568627451,
+    "rate": 0.11649365628604383,
+    "offsets": {
+      "dynamic_flat": -2.4375886844962835,
+      "dynamic_raw": -2.438895586510605,
+      "dynamic_log": -2.4402699640352283,
+      "attention_log": -2.4402699640352283
+    }
+  },
+  "all": {
+    "quotes": 7,
+    "positive_bids": 1,
+    "dates": 2,
+    "yes": 1,
+    "midpoint_brier": 0.08232142857142859,
+    "models": {
+      "dynamic_raw": {
+        "brier": 0.13631750897165953,
+        "buys": 0,
+        "net": 0.0
+      },
+      "dynamic_log": {
+        "brier": 0.1362541078279869,
+        "buys": 0,
+        "net": 0.0
+      },
+      "dynamic_flat": {
+        "brier": 0.13631982757332234,
+        "buys": 0,
+        "net": 0.0
+      }
+    }
+  },
+  "positive_bid": {
+    "quotes": 1,
+    "positive_bids": 1,
+    "dates": 1,
+    "yes": 1,
+    "midpoint_brier": 0.12250000000000007,
+    "models": {
+      "dynamic_raw": {
+        "brier": 0.9542215093301963,
+        "buys": 0,
+        "net": 0.0
+      },
+      "dynamic_log": {
+        "brier": 0.9537776895335927,
+        "buys": 0,
+        "net": 0.0
+      },
+      "dynamic_flat": {
+        "brier": 0.9542377374092966,
+        "buys": 0,
+        "net": 0.0
+      }
+    }
+  }
+}

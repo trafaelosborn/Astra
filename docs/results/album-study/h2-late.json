@@ -1,0 +1,289 @@
+{
+  "horizon": 2,
+  "window": "00:00 to 04:00 UTC sensitivity",
+  "frozen_contracts": 0,
+  "additional_contracts": 22,
+  "warning": "Paper-only first eligible candle closes. Unknown depth. Fee assumptions. Zero bids in the full benchmark can distort midpoints. The sensitivity excludes them without shifting entry times.",
+  "contracts": 22,
+  "dates": 2,
+  "yes": 1,
+  "zero_bids": 14,
+  "market_mid_brier": 0.022213636363636366,
+  "market_date_brier": 0.016498235294117647,
+  "metrics": {
+    "albums": {
+      "brier": 0.05933692401651026,
+      "date_brier": 0.12073323056875676
+    },
+    "albums_equal": {
+      "brier": 0.05933692401651026,
+      "date_brier": 0.12073323056875676
+    },
+    "attention_log": {
+      "brier": 0.052289629479010474,
+      "date_brier": 0.10640267566654035
+    },
+    "debut": {
+      "brier": 0.055946863986904065,
+      "date_brier": 0.11327783115893673
+    },
+    "dynamic_flat": {
+      "brier": 0.045662054760801055,
+      "date_brier": 0.09198738905205013
+    },
+    "dynamic_log": {
+      "brier": 0.04725790155560425,
+      "date_brier": 0.09537436246146545
+    },
+    "dynamic_raw": {
+      "brier": 0.04573855474860475,
+      "date_brier": 0.09217495401991256
+    },
+    "fixed_log": {
+      "brier": 0.05624528825984463,
+      "date_brier": 0.11393436426327944
+    },
+    "fixed_raw": {
+      "brier": 0.05594467903205914,
+      "date_brier": 0.11327302482358172
+    },
+    "singles": {
+      "brier": 0.05937070698614804,
+      "date_brier": 0.12075509013734592
+    }
+  },
+  "positive_bid": {
+    "contracts": 8,
+    "dates": 2,
+    "yes": 1,
+    "zero_bids": 0,
+    "market_mid_brier": 0.049475000000000005,
+    "market_date_brier": 0.049475000000000005,
+    "metrics": {
+      "albums": {
+        "brier": 0.15835198496033298,
+        "date_brier": 0.15835198496033298
+      },
+      "albums_equal": {
+        "brier": 0.15835198496033298,
+        "date_brier": 0.15835198496033298
+      },
+      "attention_log": {
+        "brier": 0.13955218282407802,
+        "date_brier": 0.13955218282407802
+      },
+      "debut": {
+        "brier": 0.1490341589560338,
+        "date_brier": 0.1490341589560338
+      },
+      "dynamic_flat": {
+        "brier": 0.1214076399088118,
+        "date_brier": 0.1214076399088118
+      },
+      "dynamic_log": {
+        "brier": 0.12573532768273435,
+        "date_brier": 0.12573532768273435
+      },
+      "dynamic_raw": {
+        "brier": 0.12162748439021814,
+        "date_brier": 0.12162748439021814
+      },
+      "fixed_log": {
+        "brier": 0.1498548251822296,
+        "date_brier": 0.14985482518222956
+      },
+      "fixed_raw": {
+        "brier": 0.1490281513312691,
+        "date_brier": 0.1490281513312691
+      },
+      "singles": {
+        "brier": 0.15835198496033298,
+        "date_brier": 0.15835198496033298
+      }
+    },
+    "paper_net_by_model": {
+      "albums": {
+        "trades": 3,
+        "wins": 0,
+        "spend": 0.28,
+        "net_profit": -0.28,
+        "low_price_trades": 2,
+        "low_price_wins": 0,
+        "low_price_net_profit": -0.11
+      },
+      "albums_equal": {
+        "trades": 3,
+        "wins": 0,
+        "spend": 0.28,
+        "net_profit": -0.28,
+        "low_price_trades": 2,
+        "low_price_wins": 0,
+        "low_price_net_profit": -0.11
+      },
+      "attention_log": {
+        "trades": 3,
+        "wins": 0,
+        "spend": 0.28,
+        "net_profit": -0.28,
+        "low_price_trades": 2,
+        "low_price_wins": 0,
+        "low_price_net_profit": -0.11
+      },
+      "debut": {
+        "trades": 3,
+        "wins": 0,
+        "spend": 0.28,
+        "net_profit": -0.28,
+        "low_price_trades": 2,
+        "low_price_wins": 0,
+        "low_price_net_profit": -0.11
+      },
+      "dynamic_flat": {
+        "trades": 3,
+        "wins": 0,
+        "spend": 0.28,
+        "net_profit": -0.28,
+        "low_price_trades": 2,
+        "low_price_wins": 0,
+        "low_price_net_profit": -0.11
+      },
+      "dynamic_log": {
+        "trades": 3,
+        "wins": 0,
+        "spend": 0.28,
+        "net_profit": -0.28,
+        "low_price_trades": 2,
+        "low_price_wins": 0,
+        "low_price_net_profit": -0.11
+      },
+      "dynamic_raw": {
+        "trades": 3,
+        "wins": 0,
+        "spend": 0.28,
+        "net_profit": -0.28,
+        "low_price_trades": 2,
+        "low_price_wins": 0,
+        "low_price_net_profit": -0.11
+      },
+      "fixed_log": {
+        "trades": 3,
+        "wins": 0,
+        "spend": 0.28,
+        "net_profit": -0.28,
+        "low_price_trades": 2,
+        "low_price_wins": 0,
+        "low_price_net_profit": -0.11
+      },
+      "fixed_raw": {
+        "trades": 3,
+        "wins": 0,
+        "spend": 0.28,
+        "net_profit": -0.28,
+        "low_price_trades": 2,
+        "low_price_wins": 0,
+        "low_price_net_profit": -0.11
+      },
+      "singles": {
+        "trades": 3,
+        "wins": 0,
+        "spend": 0.28,
+        "net_profit": -0.28,
+        "low_price_trades": 2,
+        "low_price_wins": 0,
+        "low_price_net_profit": -0.11
+      }
+    }
+  },
+  "paper_net_by_model": {
+    "albums": {
+      "trades": 4,
+      "wins": 0,
+      "spend": 0.32,
+      "net_profit": -0.32,
+      "low_price_trades": 3,
+      "low_price_wins": 0,
+      "low_price_net_profit": -0.15
+    },
+    "albums_equal": {
+      "trades": 4,
+      "wins": 0,
+      "spend": 0.32,
+      "net_profit": -0.32,
+      "low_price_trades": 3,
+      "low_price_wins": 0,
+      "low_price_net_profit": -0.15
+    },
+    "attention_log": {
+      "trades": 4,
+      "wins": 0,
+      "spend": 0.32,
+      "net_profit": -0.32,
+      "low_price_trades": 3,
+      "low_price_wins": 0,
+      "low_price_net_profit": -0.15
+    },
+    "debut": {
+      "trades": 4,
+      "wins": 0,
+      "spend": 0.32,
+      "net_profit": -0.32,
+      "low_price_trades": 3,
+      "low_price_wins": 0,
+      "low_price_net_profit": -0.15
+    },
+    "dynamic_flat": {
+      "trades": 4,
+      "wins": 0,
+      "spend": 0.32,
+      "net_profit": -0.32,
+      "low_price_trades": 3,
+      "low_price_wins": 0,
+      "low_price_net_profit": -0.15
+    },
+    "dynamic_log": {
+      "trades": 4,
+      "wins": 0,
+      "spend": 0.32,
+      "net_profit": -0.32,
+      "low_price_trades": 3,
+      "low_price_wins": 0,
+      "low_price_net_profit": -0.15
+    },
+    "dynamic_raw": {
+      "trades": 4,
+      "wins": 0,
+      "spend": 0.32,
+      "net_profit": -0.32,
+      "low_price_trades": 3,
+      "low_price_wins": 0,
+      "low_price_net_profit": -0.15
+    },
+    "fixed_log": {
+      "trades": 4,
+      "wins": 0,
+      "spend": 0.32,
+      "net_profit": -0.32,
+      "low_price_trades": 3,
+      "low_price_wins": 0,
+      "low_price_net_profit": -0.15
+    },
+    "fixed_raw": {
+      "trades": 4,
+      "wins": 0,
+      "spend": 0.32,
+      "net_profit": -0.32,
+      "low_price_trades": 3,
+      "low_price_wins": 0,
+      "low_price_net_profit": -0.15
+    },
+    "singles": {
+      "trades": 4,
+      "wins": 0,
+      "spend": 0.32,
+      "net_profit": -0.32,
+      "low_price_trades": 3,
+      "low_price_wins": 0,
+      "low_price_net_profit": -0.15
+    }
+  }
+}
